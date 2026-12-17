@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MahallaPulse (UZ · RU · EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06100e;
+      --bg-soft: #0a1815;
+      --surface: #0f1f1b;
+      --surface-2: #142a25;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.18);
+      --text: #eef6f3;
+      --text-2: #c3d6cf;
+      --muted: #8fa8a0;
+      --em: #2ee6a6;
+      --em-2: #12b886;
+      --gold: #f5c46b;
+      --sky: #5cc8ff;
+      --rose: #ff7a90;
+      --violet: #a78bfa;
+      --on-accent: #04130e;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+      --glow: 0 0 0 1px rgba(46, 230, 166, 0.25), 0 10px 40px rgba(46, 230, 166, 0.12);
+      --r: 20px;
+      --r-sm: 12px;
+      --pattern: 0.07;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4fbf7;
+      --bg-soft: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #ecf7f1;
+      --line: rgba(8, 120, 80, 0.13);
+      --line-2: rgba(8, 120, 80, 0.28);
+      --text: #0a1f17;
+      --text-2: #24473a;
+      --muted: #57766a;
+      --em: #089a64;
+      --em-2: #06774d;
+      --gold: #0b7f58;
+      --sky: #0f9b78;
+      --rose: #d6334f;
+      --violet: #1fae6c;
+      --on-accent: #ffffff;
+      --shadow: 0 10px 30px rgba(8, 120, 80, 0.09);
+      --glow: 0 0 0 1px rgba(8, 154, 100, 0.35), 0 10px 34px rgba(8, 154, 100, 0.16);
+    }
+
+    [data-theme="light"] body::before {
+      background:
+        radial-gradient(900px 500px at 5% -8%, rgba(8, 154, 100, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, rgba(46, 230, 166, 0.16), transparent 60%),
+        linear-gradient(rgba(8, 154, 100, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 154, 100, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    [data-theme="light"] .hero { background: linear-gradient(135deg, rgba(8,154,100,0.12), rgba(255,255,255,0.9) 55%, rgba(46,230,166,0.14)), var(--surface); }
+    [data-theme="light"] .brand-title, [data-theme="light"] .kicker { color: var(--em-2); }
+    [data-theme="light"] .btn-gold { color: #fff; }
+    [data-theme="light"] .ticket-number { color: #fff; background: linear-gradient(135deg, var(--em), var(--em-2)); }
+    [data-theme="light"] .cat-chip.active { color: #fff; background: var(--em); }
+    [data-theme="light"] .toast { background: #06774d; color: #fff; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(900px 500px at 8% -5%, rgba(46, 230, 166, 0.16), transparent 60%),
+        radial-gradient(800px 480px at 100% 0%, rgba(245, 196, 107, 0.11), transparent 60%),
+        radial-gradient(700px 500px at 50% 110%, rgba(92, 200, 255, 0.08), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%232ee6a6' stroke-opacity='0.1' stroke-width='1'%3E%3Crect x='22' y='22' width='40' height='40'/%3E%3Crect x='22' y='22' width='40' height='40' transform='rotate(45 42 42)'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 1;
+    }
+
+    h1, h2, h3, .display { font-family: "Manrope", "Inter", sans-serif; letter-spacing: -0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Buttons & inputs ---------- */
+    .btn {
+      font-family: "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--em), var(--em-2)); color: var(--on-accent); box-shadow: 0 6px 20px rgba(46, 230, 166, 0.22); }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 8px 26px rgba(46, 230, 166, 0.38); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #e39b2d); color: #2a1a00; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--line-2); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--em); color: var(--em); }
+    .btn-click { background: linear-gradient(135deg, #1ea0ff, #0a5cff); color: #fff; }
+    .btn-sm { padding: 7px 13px; font-size: 0.78rem; }
+    .btn-icon { width: 40px; height: 40px; padding: 0; font-size: 1.05rem; }
+
+    select, input, textarea {
+      font-family: "Inter", sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-sm);
+      padding: 10px 13px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--em); box-shadow: 0 0 0 3px rgba(46, 230, 166, 0.18); }
+    textarea { resize: vertical; }
+
+    .card, .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Header ---------- */
+    header.top {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--em), var(--gold));
+      color: var(--on-accent); font-family: "Manrope"; font-weight: 800; font-size: 1.05rem;
+      display: grid; place-items: center; box-shadow: 0 6px 22px rgba(46, 230, 166, 0.35);
+    }
+    .brand-title { font-family: "Manrope"; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .seg button {
+      border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.74rem;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: "JetBrains Mono", monospace;
+    }
+    .seg button.active { background: var(--em); color: var(--on-accent); }
+
+    .balance-pill {
+      font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 0.8rem; color: var(--em);
+      background: rgba(46, 230, 166, 0.1); border: 1px solid rgba(46, 230, 166, 0.35);
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    }
+    .avatar-btn {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2);
+      border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 4px 14px 4px 4px;
+      cursor: pointer; font-weight: 700; font-size: 0.84rem; position: relative;
+    }
+    .avatar-btn:hover { border-color: var(--em); }
+    .avatar-dot {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--violet), var(--sky)); color: #fff; font-size: 0.78rem; font-weight: 800;
+    }
+    .notif-badge {
+      position: absolute; top: -4px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px;
+      background: var(--rose); color: #fff; font-size: 0.68rem; font-weight: 800; display: none; place-items: center; padding: 0 5px;
+    }
+    .notif-badge.show { display: grid; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      margin: 26px 0 20px; padding: 34px; border-radius: 28px; position: relative; overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(46, 230, 166, 0.14), rgba(92, 200, 255, 0.07) 55%, rgba(245, 196, 107, 0.12)),
+        var(--surface);
+      border: 1px solid var(--line-2); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 24px; } }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--em); background: rgba(46, 230, 166, 0.1);
+      border: 1px solid rgba(46, 230, 166, 0.3); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--em), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--text-2); max-width: 560px; font-size: 0.97rem; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat {
+      background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 10px; text-align: center;
+    }
+    .stat b { display: block; font-family: "Manrope"; font-size: 1.25rem; color: var(--em); }
+    .stat:nth-child(2) b { color: var(--gold); }
+    .stat:nth-child(3) b { color: var(--sky); }
+    .stat span { font-size: 0.72rem; color: var(--muted); }
+
+    .flow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+    .flow-node {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--line-2);
+      border-radius: 999px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700;
+    }
+    .flow-arrow { color: var(--em); font-weight: 800; }
+
+    /* ---------- Map ---------- */
+    .map-hub { padding: 20px; margin-bottom: 18px; }
+    .map-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .map-top h2 { font-size: 1rem; }
+    .map-top p { font-size: 0.84rem; color: var(--muted); }
+    .city-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .city-pill {
+      background: var(--surface-2); border: 1px solid var(--line-2); color: var(--text); padding: 7px 14px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; border-radius: 999px; transition: 0.15s;
+    }
+    .city-pill:hover { border-color: var(--em); }
+    .city-pill.active { background: var(--em); color: var(--on-accent); border-color: transparent; }
+    .map-frame-box { height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: var(--surface-2); }
+    .map-frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .map-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 0.84rem; color: var(--muted); }
+    .map-bottom a { color: var(--em); font-weight: 700; text-decoration: none; }
+
+    /* ---------- Filters ---------- */
+    .location-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .location-bar { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ---------- Section nav ---------- */
+    .section-nav {
+      display: flex; gap: 6px; margin-bottom: 22px; padding: 6px; overflow-x: auto;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+      scrollbar-width: none;
+    }
+    .section-nav::-webkit-scrollbar { display: none; }
+    .section-tab {
+      border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.84rem;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: 0.15s; font-family: "Inter";
+    }
+    .section-tab:hover { color: var(--text); background: var(--surface-2); }
+    .section-tab.active { background: linear-gradient(135deg, var(--em), var(--em-2)); color: var(--on-accent); }
+    .section-panel { display: none; margin-bottom: 30px; }
+    .section-panel.active { display: block; animation: rise 0.3s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Toolbar & cards ---------- */
+    .toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+    .toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tabs { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); padding: 4px; border-radius: 999px; }
+    .tab-btn { border: none; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+    .tab-btn.active { background: var(--surface-2); color: var(--em); box-shadow: inset 0 0 0 1px rgba(46, 230, 166, 0.35); }
+    .search-input { max-width: 380px; flex: 1; min-width: 240px; border-radius: 999px; padding-left: 18px; }
+    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip { padding: 6px 14px; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; border-radius: 999px; transition: 0.15s; }
+    .cat-chip:hover { color: var(--text); border-color: var(--gold); }
+    .cat-chip.active { background: var(--gold); color: #2a1a00; border-color: transparent; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .listing {
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; position: relative; overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .listing::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--rose), var(--gold)); }
+    .listing.offer::before { background: linear-gradient(90deg, var(--em), var(--sky)); }
+    .listing:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--glow); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-request { background: rgba(255, 122, 144, 0.14); color: var(--rose); }
+    .badge-offer { background: rgba(46, 230, 166, 0.14); color: var(--em); }
+    .badge-busy { background: rgba(245, 196, 107, 0.16); color: var(--gold); }
+    .hours-tag { font-family: "JetBrains Mono"; font-weight: 700; color: var(--gold); font-size: 0.9rem; }
+    .address-pill {
+      display: inline-block; margin: 12px 0 4px; font-size: 0.76rem; color: var(--sky); background: rgba(92, 200, 255, 0.1);
+      border: 1px solid rgba(92, 200, 255, 0.3); padding: 4px 10px; border-radius: 999px; font-weight: 600; cursor: pointer;
+    }
+    .address-pill:hover { border-color: var(--sky); }
+    .listing h3 { font-size: 1.02rem; margin: 8px 0 6px; }
+    .listing p { color: var(--text-2); font-size: 0.88rem; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+    .meta strong { color: var(--text); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 20px; border: 1px dashed var(--line-2); border-radius: var(--r); color: var(--muted); }
+
+    /* ---------- Workers ---------- */
+    .panel-header { margin-bottom: 18px; }
+    .panel-header h2 { font-size: 1.3rem; margin-bottom: 4px; }
+    .panel-header p { color: var(--muted); font-size: 0.92rem; }
+    .worker-card-lg { padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; transition: 0.2s; }
+    .worker-card-lg:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+    .worker-avatar-lg { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface-2); box-shadow: 0 0 0 2px var(--em); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line-2); color: var(--sky); }
+    .worker-phone { font-family: "JetBrains Mono"; font-weight: 700; color: var(--em); font-size: 1rem; }
+
+    /* ---------- Table ---------- */
+    .table-wrap { overflow-x: auto; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 0.88rem; white-space: nowrap; }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    tr.me-row td { background: rgba(46, 230, 166, 0.08); font-weight: 600; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 720px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-card { padding: 22px; }
+    .info-card .tag { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; background: rgba(46, 230, 166, 0.14); color: var(--em); }
+    .info-card:nth-child(3n+2) .tag { background: rgba(245, 196, 107, 0.16); color: var(--gold); }
+    .info-card:nth-child(3n) .tag { background: rgba(92, 200, 255, 0.14); color: var(--sky); }
+    .info-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .info-card p { color: var(--text-2); font-size: 0.89rem; }
+    .fix-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--em); font-weight: 600; }
+
+    /* ---------- Timeline ---------- */
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 14px 0 6px; position: relative; }
+    @media (max-width: 640px) { .steps { grid-template-columns: 1fr; gap: 10px; } }
+    .step { position: relative; text-align: center; font-size: 0.72rem; color: var(--muted); padding-top: 26px; }
+    @media (max-width: 640px) { .step { text-align: left; padding: 0 0 0 34px; min-height: 26px; } }
+    .step .dot {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%;
+      background: var(--surface-2); border: 2px solid var(--line-2); display: grid; place-items: center; font-size: 0.65rem; color: var(--on-accent); font-weight: 800; z-index: 1;
+    }
+    @media (max-width: 640px) { .step .dot { left: 0; transform: none; } }
+    .step::before { content: ""; position: absolute; top: 10px; left: -50%; width: 100%; height: 2px; background: var(--line-2); }
+    .step:first-child::before { display: none; }
+    @media (max-width: 640px) { .step::before { display: none; } }
+    .step.done { color: var(--text); }
+    .step.done .dot { background: var(--em); border-color: var(--em); }
+    .step.done::before { background: var(--em); }
+    .step.current .dot { border-color: var(--gold); animation: pulse 1.4s infinite; }
+    .step b { display: block; font-weight: 700; }
+    .step small { display: block; font-family: "JetBrains Mono"; font-size: 0.64rem; color: var(--muted); word-break: break-all; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(245, 196, 107, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(245, 196, 107, 0); } }
+
+    .route-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    @media (max-width: 560px) { .route-box { grid-template-columns: 1fr; } }
+    .route-item { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(46, 230, 166, 0.08); border: 1px solid rgba(46, 230, 166, 0.3); }
+    .route-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--em); color: var(--on-accent); font-size: 1rem; flex-shrink: 0; }
+    .route-item small { display: block; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .route-item b { font-size: 0.82rem; display: block; }
+    .route-item code { font-family: "JetBrains Mono"; font-size: 0.74rem; color: var(--em); }
+
+    /* ---------- Cabinet ---------- */
+    .cab-grid { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .cab-grid { grid-template-columns: 1fr; } }
+    .profile { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .profile-avatar { width: 68px; height: 68px; border-radius: 22px; display: grid; place-items: center; font-family: "Manrope"; font-weight: 800; font-size: 1.4rem; color: #fff; background: linear-gradient(135deg, var(--violet), var(--sky)); }
+    .profile h3 { font-size: 1.1rem; }
+    .profile .addr { color: var(--muted); font-size: 0.82rem; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+    .tile { padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .tile span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .tile b { display: block; font-family: "Manrope"; font-size: 1.5rem; margin-top: 2px; }
+    .tile:nth-child(1) b { color: var(--em); }
+    .tile:nth-child(2) b { color: var(--gold); }
+    .tile:nth-child(3) b { color: var(--sky); }
+    .tile:nth-child(4) b { color: var(--em-2); }
+    .cab-section { padding: 20px; margin-bottom: 18px; }
+    .cab-section h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .cab-ticket { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); margin-bottom: 12px; }
+    .cab-ticket:last-child { margin-bottom: 0; }
+    .cab-ticket-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .cab-ticket-head strong { font-family: "JetBrains Mono"; color: var(--gold); }
+    .cab-ticket p { font-size: 0.86rem; color: var(--text-2); margin-top: 6px; }
+    .cab-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .status-chip { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(245, 196, 107, 0.16); color: var(--gold); }
+    .status-chip.ok { background: rgba(46, 230, 166, 0.16); color: var(--em); }
+    .notif { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; align-items: flex-start; }
+    .notif:last-child { border-bottom: none; }
+    .notif i { font-style: normal; width: 30px; height: 30px; border-radius: 10px; background: rgba(46, 230, 166, 0.14); display: grid; place-items: center; flex-shrink: 0; }
+    .notif time { margin-left: auto; color: var(--muted); font-family: "JetBrains Mono"; font-size: 0.72rem; white-space: nowrap; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    /* ---------- Dispatch ---------- */
+    .bottom-dispatch { margin: 26px 0 50px; padding: 28px; border-radius: 28px; background: linear-gradient(135deg, rgba(46, 230, 166, 0.1), rgba(92, 200, 255, 0.05), rgba(245, 196, 107, 0.09)), var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+    .dispatch-header h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .dispatch-header p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; max-width: 720px; }
+    .dispatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 980px) { .dispatch-grid { grid-template-columns: 1fr; } }
+    .dispatch-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .dispatch-box > h3 { font-size: 1rem; margin-bottom: 14px; color: var(--em); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .photo-upload-box { border: 1.5px dashed var(--line-2); background: var(--surface-2); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .photo-upload-box input[type="file"] { padding: 7px; font-size: 0.82rem; cursor: pointer; }
+    .photo-preview-wrap { display: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .photo-preview-wrap.visible { display: block; }
+    .photo-preview-wrap img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
+    .send-note { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .send-note span { font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(46, 230, 166, 0.1); color: var(--em); border: 1px solid rgba(46, 230, 166, 0.3); }
+
+    .ticket-card { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 18px; padding: 16px; }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ticket-number { font-family: "JetBrains Mono"; font-size: 0.84rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--gold), #e39b2d); color: #2a1a00; }
+    .ticket-field { margin-bottom: 10px; font-size: 0.9rem; }
+    .ticket-field > span { color: var(--muted); font-weight: 700; display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ticket-map-box, .ticket-problem-photo { margin: 10px 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .ticket-map-box iframe { width: 100%; height: 160px; border: 0; display: block; }
+    .ticket-map-caption { padding: 7px 12px; font-size: 0.78rem; color: var(--em); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ticket-map-caption a { color: var(--text); font-weight: 700; text-decoration: none; }
+    .ticket-problem-photo img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
+    .ticket-problem-caption { padding: 6px 12px; font-size: 0.78rem; color: var(--rose); }
+    .worker-qr-grid { margin-top: 12px; display: grid; grid-template-columns: 1.2fr 0.95fr; gap: 12px; }
+    @media (max-width: 560px) { .worker-qr-grid { grid-template-columns: 1fr; } }
+    .worker-card { padding: 14px; border-radius: 16px; background: rgba(46, 230, 166, 0.08); border: 1px solid rgba(46, 230, 166, 0.3); display: flex; flex-direction: column; gap: 8px; }
+    .worker-header-row { display: flex; align-items: center; gap: 12px; }
+    .worker-avatar-sm { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--em); flex-shrink: 0; }
+    .worker-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .click-qr-card { padding: 14px; border-radius: 16px; background: rgba(30, 160, 255, 0.1); border: 1px solid rgba(30, 160, 255, 0.4); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    .click-badge { font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #1ea0ff; color: #fff; }
+    .qr-box { background: #fff; padding: 8px; border-radius: 12px; display: inline-grid; place-items: center; }
+    .qr-box svg { width: 106px; height: 106px; display: block; }
+    .recent-tickets { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .mini-ticket { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; font-size: 0.82rem; }
+    .mini-ticket:hover, .mini-ticket.selected { border-color: var(--em); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 10px 0 40px; }
+
+    [hidden] { display: none !important; }
+    .auth-wrap { display: grid; place-items: center; padding: 48px 0 70px; }
+    .auth-card { width: 100%; max-width: 440px; padding: 30px; display: flex; flex-direction: column; gap: 6px; }
+    .auth-card h2 { font-size: 1.3rem; margin-bottom: 10px; }
+    .auth-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.6rem; background: rgba(46, 230, 166, 0.18); border: 1px solid var(--line-2); margin-bottom: 6px; }
+    .auth-err { color: var(--rose); font-size: 0.84rem; font-weight: 600; margin-bottom: 8px; }
+    .auth-demo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 0.76rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+    .link-btn { background: none; border: none; color: var(--em); font-weight: 700; cursor: pointer; margin-top: 10px; font-size: 0.86rem; }
+    .staff-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+    .staff-bar select { width: auto; min-width: 190px; }
+    .staff-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 900px) { .staff-list { grid-template-columns: 1fr; } }
+    .staff-ticket { padding: 20px; }
+    .staff-ticket .st-photo { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; display: block; }
+    .who { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+    .who .profile-avatar { width: 38px; height: 38px; border-radius: 12px; font-size: 0.85rem; }
+    details.tk-details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+    details.tk-details summary { cursor: pointer; color: var(--em); font-weight: 700; font-size: 0.84rem; }
+    .link-a { color: var(--em); font-weight: 700; text-decoration: none; font-size: 0.84rem; }
+
+    /* ---------- Toast & modal ---------- */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 12px); background: var(--text); color: var(--bg);
+      font-weight: 700; padding: 12px 20px; font-size: 0.86rem; border-radius: 999px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 60; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 8, 6, 0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--line-2); border-radius: 24px; width: 100%; max-width: 520px; padding: 26px; box-shadow: var(--shadow); max-height: 92vh; overflow-y: auto; }
+    .modal h2 { margin-bottom: 16px; font-size: 1.2rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div id="view-main">
+  <header class="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">MP</div>
+        <div>
+          <div class="brand-title">MAHALLAPULSE</div>
+          <div class="brand-sub" data-i18n="brandSub">Farg‘ona · Qirg‘uli · Marg‘ilon</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="seg lang-seg" role="group" aria-label="Language" id="langGroup">
+          <button type="button" class="active" data-lang="uz">UZ</button>
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="btn btn-ghost btn-icon theme-btn" id="themeBtn" title="Theme" aria-label="Theme">☾</button>
+        <button class="btn btn-ghost btn-sm" id="openPortalBtn" type="button">🌐 <span data-i18n="hdrPortal">Portal</span></button>
+        <button class="btn btn-ghost btn-sm" id="openHokBtn" type="button">🏛 <span data-i18n="hdrHok">Hokimiyat</span></button>
+        <button class="btn btn-ghost btn-sm" id="openMahBtn" type="button">🏘 <span data-i18n="hdrMah">Mahalla</span></button>
+        <div class="balance-pill" id="balanceDisplay"></div>
+        <button class="avatar-btn" id="cabinetBtn" type="button">
+          <span class="avatar-dot" id="headerAvatar">AK</span>
+          <span id="cabLabel">Kabinet</span>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" data-i18n="resetBtn">Tiklash</button>
+        <button class="btn btn-primary" id="openModalBtn" data-i18n="addListingBtn">+ E’lon qo‘shish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker" data-i18n="heroKicker">Mahalla · Portal · Hokimiyat</span>
+        <h1 data-i18n-html="heroTitle">Mahalla muammosini <em>bir bosishda</em> hal qiling</h1>
+        <p data-i18n="heroDesc">Muammoni yozing, rasm va lokatsiyani biriktiring — so‘rov bir vaqtning o‘zida portalga va hokimiyatga yuboriladi, holatini esa shaxsiy kabinetda kuzatasiz.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="ctaHelp" data-i18n="ctaHelp">Yordam so‘rash</button>
+          <button class="btn btn-ghost" id="ctaCabinet" data-i18n="ctaCabinet">Shaxsiy kabinet</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="heroBalance">3.5</b><span data-i18n="statBalance">Balans (soat)</span></div>
+        <div class="stat"><b id="completedCount">7</b><span data-i18n="exchangesLabel">Almashinuv</span></div>
+        <div class="stat"><b id="heroTickets">2</b><span data-i18n="statTickets">Arizalar</span></div>
+      </div>
+      <div class="flow" aria-hidden="true">
+        <span class="flow-node">🏠 <span data-i18n="flowYou">Siz</span></span><span class="flow-arrow">→</span>
+        <span class="flow-node">🌐 <span data-i18n="flowPortal">Portal</span></span><span class="flow-arrow">→</span>
+        <span class="flow-node">🏛 <span data-i18n="flowHok">Hokimiyat</span></span><span class="flow-arrow">→</span>
+        <span class="flow-node">🏘 <span data-i18n="flowMah">Mahalla</span></span><span class="flow-arrow">→</span>
+        <span class="flow-node">🛠 <span data-i18n="flowWorker">Usta</span></span>
+      </div>
+    </section>
+
+    <section class="card map-hub" aria-label="Location Map">
+      <div class="map-top">
+        <div>
+          <h2 data-i18n="mapTitle">Lokatsiya — Google xarita</h2>
+          <p data-i18n="mapDesc">Shaharni yoki mahallani tanlang — xarita avtomatik o‘sha joyga ko‘chadi.</p>
+        </div>
+        <div class="city-pills" id="cityPills">
+          <button type="button" class="city-pill active" data-city="fergana" data-i18n="cityFergana">📍 Farg‘ona</button>
+          <button type="button" class="city-pill" data-city="kirguli" data-i18n="cityKirguli">📍 Qirg‘uli</button>
+          <button type="button" class="city-pill" data-city="margilan" data-i18n="cityMargilan">📍 Marg‘ilon</button>
+        </div>
+      </div>
+      <div class="map-frame-box">
+        <iframe id="mainMapFrame" src="https://maps.google.com/maps?q=40.3842,71.7843&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Map Location"></iframe>
+      </div>
+      <div class="map-bottom">
+        <span class="mono" id="mapCurrentLabel">📍 Farg‘ona · 40.3842, 71.7843</span>
+        <a id="mapExternalLink" href="https://www.google.com/maps?q=40.3842,71.7843" target="_blank" rel="noopener" data-i18n="openInMaps">Google Xaritada ochish ↗</a>
+      </div>
+    </section>
+
+    <section class="card location-bar" aria-label="Location filters">
+      <div class="field"><label for="mahallaFilter" data-i18n="filterMahallaLabel">1. Mahalla / Lokatsiya</label><select id="mahallaFilter"></select></div>
+      <div class="field"><label for="yardFilter" data-i18n="filterYardLabel">2. Hovli / Uy</label><select id="yardFilter"></select></div>
+      <div class="field"><label for="aptFilter" data-i18n="filterAptLabel">3. Xonadon</label><select id="aptFilter"></select></div>
+    </section>
+
+    <nav class="section-nav" id="mainSectionNav">
+      <button class="section-tab active" data-section="exchange" data-i18n="secExchange">So‘rov va takliflar</button>
+      <button class="section-tab" data-section="workers" data-i18n="secWorkers">Ustalar</button>
+      <button class="section-tab" data-section="accounts" data-i18n="secAccounts">Ishtirokchilar</button>
+      <button class="section-tab" data-section="money" data-i18n="secMoney">Daromad modeli</button>
+      <button class="section-tab" data-section="cons" data-i18n="secCons">Kamchilik va yechimlar</button>
+    </nav>
+
+    <section class="section-panel active" id="panel-exchange">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="tabs" id="typeTabs">
+            <button class="tab-btn active" data-type="all" data-i18n="tabAll">Barchasi</button>
+            <button class="tab-btn" data-type="request" data-i18n="tabRequest">Yordam so‘rovlari</button>
+            <button class="tab-btn" data-type="offer" data-i18n="tabOffer">Takliflar</button>
+          </div>
+          <input type="text" id="searchInput" class="search-input" data-i18n-ph="searchPlaceholder" placeholder="Qidirish..." />
+        </div>
+        <div class="categories" id="categoryChips"></div>
+      </div>
+      <div class="grid" id="listingsGrid"></div>
+    </section>
+
+    <section class="section-panel" id="panel-workers">
+      <div class="panel-header">
+        <h2 data-i18n="workersTitle">Bizning ustalar</h2>
+        <p data-i18n="workersDesc">Tajribali mutaxassislar, ularning rasmi, bahosi, Click tarifi va telefon raqamlari.</p>
+      </div>
+      <div class="grid" id="workersCatalogGrid"></div>
+    </section>
+
+    <section class="section-panel" id="panel-accounts">
+      <div class="panel-header">
+        <h2 data-i18n="accountsTitle">Ishtirokchilar hisobi</h2>
+        <p data-i18n="accountsDesc">Vaqt balansi («1 soat = 1 soat»), almashinuvlar soni va reyting.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thMember">Ishtirokchi</th>
+              <th data-i18n="thAddress">Mahalla, hovli, xonadon</th>
+              <th data-i18n="thBalance">Vaqt hisobi</th>
+              <th data-i18n="thExchanges">Almashinuv</th>
+              <th data-i18n="thRating">Reyting</th>
+              <th data-i18n="thStatus">Holat</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-panel" id="panel-money">
+      <div class="panel-header">
+        <h2 data-i18n="moneyTitle">Kim daromad oladi</h2>
+        <p data-i18n="moneyDesc"></p>
+      </div>
+      <div class="info-grid" id="moneyGrid"></div>
+    </section>
+
+    <section class="section-panel" id="panel-cons">
+      <div class="panel-header">
+        <h2 data-i18n="consTitle">Kamchiliklar va yechimlar</h2>
+        <p data-i18n="consDesc"></p>
+      </div>
+      <div class="info-grid" id="consGrid"></div>
+    </section>
+
+    <section class="bottom-dispatch" id="bottomDispatch">
+      <div class="dispatch-header">
+        <h2 data-i18n="dispatchTitle">Yordam so‘rovi</h2>
+        <p data-i18n="dispatchDesc"></p>
+      </div>
+
+      <div class="dispatch-grid">
+        <div class="dispatch-box">
+          <h3 data-i18n="formBoxTitle">So‘rov yuborish</h3>
+          <div class="send-note">
+            <span>🌐 <span data-i18n="flowPortal">Portal</span></span>
+            <span>🏛 <span data-i18n="flowHok">Hokimiyat</span></span>
+            <span>🏘 <span data-i18n="flowMah">Mahalla</span></span>
+          </div>
+          <form id="quickHelpForm">
+            <div class="form-row">
+              <div class="form-group"><label for="qMahalla" data-i18n="lblMahalla">Mahalla</label><select id="qMahalla" required></select></div>
+              <div class="form-group"><label for="qYard" data-i18n="lblYard">Hovli</label><select id="qYard" required></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="qApt" data-i18n="lblApt">Xonadon</label><input type="text" id="qApt" required /></div>
+              <div class="form-group"><label for="qClientPhone" data-i18n="lblPhone">Telefon</label><input type="tel" id="qClientPhone" required /></div>
+            </div>
+            <div class="form-group"><label for="qCategory" data-i18n="lblCategory">Muammo turi</label><select id="qCategory" required></select></div>
+            <div class="form-group"><label for="qProblem" data-i18n="lblProblem">Nima sodir bo‘ldi?</label><textarea id="qProblem" rows="3" required data-i18n-ph="problemPlaceholder"></textarea></div>
+            <div class="form-group">
+              <label for="qPhotoInput" data-i18n="lblPhoto">Muammo rasmi</label>
+              <div class="photo-upload-box">
+                <input type="file" id="qPhotoInput" accept="image/*" />
+                <div class="muted" data-i18n="photoHint"></div>
+                <div class="photo-preview-wrap" id="qPhotoPreviewWrap"><img id="qPhotoPreviewImg" alt="Preview" /></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="submitQuickBtn">Portal va hokimiyatga yuborish</button>
+          </form>
+        </div>
+
+        <div class="dispatch-box">
+          <h3 data-i18n="ticketBoxTitle">Ariza holati</h3>
+          <div id="activeTicketContainer"></div>
+          <div class="recent-tickets" id="recentTicketsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>MahallaPulse · Farg‘ona · Qirg‘uli · Marg‘ilon</footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 data-i18n="modalTitle">Yangi e’lon qo‘shish</h2>
+      <form id="listingForm">
+        <div class="form-group"><label for="typeSelect" data-i18n="lblType">Turi</label><select id="typeSelect" required></select></div>
+        <div class="form-group"><label for="titleInput" data-i18n="lblTitle">Sarlavha</label><input type="text" id="titleInput" required data-i18n-ph="titlePlaceholder" /></div>
+        <div class="form-row">
+          <div class="form-group"><label for="categorySelect" data-i18n="lblCategory">Kategoriya</label><select id="categorySelect"></select></div>
+          <div class="form-group"><label for="hoursInput" data-i18n="lblHours">Soat</label><input type="number" id="hoursInput" step="0.5" min="0.5" max="20" value="1.0" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="mahallaSelect" data-i18n="lblMahalla">Mahalla</label><select id="mahallaSelect"></select></div>
+          <div class="form-group"><label for="yardSelect" data-i18n="lblYard">Hovli</label><select id="yardSelect"></select></div>
+        </div>
+        <div class="form-group"><label for="aptInput" data-i18n="lblApt">Xonadon</label><input type="text" id="aptInput" value="14-xonadon" required /></div>
+        <div class="form-group"><label for="descInput" data-i18n="lblDesc">Tavsif</label><textarea id="descInput" rows="3" required></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="closeModalBtn" data-i18n="cancelBtn">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary" data-i18n="publishBtn">Joylashtirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  </div>
+
+  <div id="view-app" hidden>
+    <header class="top">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-logo">MP</div>
+          <div>
+            <div class="brand-title">MAHALLAPULSE</div>
+            <div class="brand-sub" id="appRoleLabel"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" id="appHomeLink" href="#/">← <span data-i18n="backHome">Bosh sahifa</span></a>
+          <div class="seg lang-seg" role="group" aria-label="Language">
+            <button type="button" data-lang="uz">UZ</button>
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+          <button class="btn btn-ghost btn-icon theme-btn" type="button" title="Theme" aria-label="Theme">☾</button>
+          <span class="pill" id="appUser" hidden></span>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" hidden data-i18n="logoutBtn">Chiqish</button>
+        </div>
+      </div>
+    </header>
+    <main class="container" id="appRoot" style="padding-top:24px;"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================
+       SOZLAMALAR — haqiqiy portal / hokimiyat API manzillari
+       Bo‘sh qoldirilsa, yuborish demo rejimida ishlaydi
+       (ariza brauzer xotirasida saqlanadi va holat simulyatsiya qilinadi).
+       ===================================================== */
+    const CONFIG = {
+      PORTAL_ENDPOINT: "",     // masalan: "https://portal.example.uz/api/appeals"
+      HOKIMIYAT_ENDPOINT: "",  // masalan: "https://hokimiyat.example.uz/api/appeals"
+      MAHALLA_ENDPOINT: ""     // masalan: "https://mahalla.example.uz/api/appeals"
+    };
+
+    const STORAGE_KEY = "mahallapulse_v3";
+    // Sessiyalar (kirish holati) — har bir oyna turi uchun alohida
+    const SESS = { citizen: "mp_sess_citizen", portal: "mp_sess_portal", hokimiyat: "mp_sess_hokimiyat", mahalla: "mp_sess_mahalla" };
+    // DEMO xodim akkauntlari. Haqiqiy loyihada bular serverda tekshirilishi shart!
+    const STAFF = {
+      portal: { login: "portal", pass: "portal123" },
+      hokimiyat: { login: "hokim", pass: "hokim123" },
+      mahalla: { login: "mahalla", pass: "mahalla123" }
+    };
+
+    const I18N = {
+      uz: {
+        htmlLang: "uz",
+        brandSub: "Farg‘ona · Qirg‘uli · Marg‘ilon",
+        balancePrefix: "Balans:", hourUnit: "soat",
+        resetBtn: "Tiklash", addListingBtn: "+ E’lon qo‘shish", cabinetBtn: "Kabinet",
+        heroKicker: "Mahalla · Portal · Hokimiyat",
+        heroTitle: "Mahalla muammosini <em>bir bosishda</em> hal qiling",
+        heroDesc: "Muammoni yozing, rasm va lokatsiyani biriktiring — so‘rov bir vaqtning o‘zida portalga va hokimiyatga yuboriladi, holatini esa shaxsiy kabinetda kuzatasiz.",
+        ctaHelp: "Yordam so‘rash", ctaCabinet: "Shaxsiy kabinet",
+        statBalance: "Balans (soat)", statTickets: "Arizalar",
+        flowYou: "Siz", flowPortal: "Portal", flowHok: "Hokimiyat", flowWorker: "Usta",
+        exchangesLabel: "Almashinuv",
+        mapTitle: "Lokatsiya — Google xarita", mapDesc: "Shaharni yoki mahallani tanlang — xarita avtomatik o‘sha joyga ko‘chadi.",
+        cityFergana: "📍 Farg‘ona", cityKirguli: "📍 Qirg‘uli", cityMargilan: "📍 Marg‘ilon",
+        openInMaps: "Google Xaritada ochish ↗",
+        filterMahallaLabel: "1. Mahalla / Lokatsiya", filterYardLabel: "2. Hovli / Uy", filterAptLabel: "3. Xonadon",
+        allMahallas: "Barcha mahallalar", allYards: "Barcha hovli va uylar", allApts: "Barcha xonadonlar",
+        secExchange: "So‘rov va takliflar", secCabinet: "Shaxsiy kabinet", secWorkers: "Ustalar", secAccounts: "Ishtirokchilar", secMoney: "Daromad modeli", secCons: "Kamchilik va yechimlar",
+        tabAll: "Barchasi", tabRequest: "Yordam so‘rovlari", tabOffer: "Takliflar",
+        searchPlaceholder: "Mahalla, hovli, xonadon yoki muammo bo‘yicha qidirish...",
+        allCategories: "Barcha yo‘nalishlar",
+        catPlumbing: "Santexnika va suv", catElectrical: "Elektrika va chiroq", catIT: "IT va internet", catMoving: "Mebel va ko‘chish", catAppliances: "Maishiy texnika",
+        workersTitle: "Bizning ustalar", workersDesc: "Tajribali mutaxassislar: rasmi, bahosi, Click tarifi va telefon raqami.",
+        callWorkerBtn: "Ustani chaqirish", clickTariff: "Click tarif:",
+        accountsTitle: "Ishtirokchilar hisobi", accountsDesc: "Vaqt balansi («1 soat = 1 soat»), almashinuvlar soni va reyting.",
+        thMember: "Ishtirokchi", thAddress: "Mahalla, hovli, xonadon", thBalance: "Vaqt hisobi", thExchanges: "Almashinuv", thRating: "Reyting", thStatus: "Holat",
+        statusDonor: "Faol hisob (+)", statusActive: "Faol hisob",
+        moneyTitle: "MahallaPulse’da kim daromad oladi", moneyDesc: "Ichki yordamda vaqt almashinuvi, tezkor chaqiruvda Click QR, boshqaruv kompaniyalari obunasi va hamkorlar.",
+        consTitle: "Kamchiliklar va yechimlar", consDesc: "Asosiy qiyinchiliklar va ularni hal qilish usullari:",
+        dispatchTitle: "Yordam so‘rovi — portal va hokimiyatga",
+        dispatchDesc: "1) Muammoni yozing va rasm biriktiring → 2) So‘rov portalga va hokimiyatga bir vaqtda yuboriladi → 3) Holatini shu yerda va shaxsiy kabinetda kuzatasiz.",
+        formBoxTitle: "So‘rov yuborish va rasm biriktirish",
+        lblMahalla: "Mahalla / Lokatsiya", lblYard: "Hovli / Uy", lblApt: "Xonadon", lblPhone: "Telefon raqamingiz",
+        lblCategory: "Muammo turi", lblProblem: "Nima sodir bo‘ldi?", problemPlaceholder: "Masalan: Oshxonadagi kran ostidan suv oqyapti...",
+        lblPhoto: "Muammo rasmi", photoHint: "Rasmni yuklang — muammoni ko‘rib, ko‘rsatgan raqamingizga bog‘lanamiz.",
+        submitQuickBtn: "Portal va hokimiyatga yuborish",
+        ticketBoxTitle: "Ariza holati, usta va Click QR",
+        modalTitle: "Yangi e’lon qo‘shish", lblType: "Turi", optRequest: "Yordam so‘rovi", optOffer: "Taklif (Yordam beraman)",
+        lblTitle: "Sarlavha / muammo", titlePlaceholder: "Masalan: Oshxona smesitelini almashtirish", lblHours: "Soat", lblDesc: "Batafsil tavsif",
+        cancelBtn: "Bekor qilish", publishBtn: "Joylashtirish",
+        badgeBusy: "Jarayonda", badgeOffer: "Taklif", badgeRequest: "So‘rov",
+        btnAccepted: "Qabul qilingan", btnBook: "Band qilish", btnHelp: "Yordam berish", btnSendAuth: "Portal + hokimiyatga yuborish",
+        orderLabel: "Ariza:", addrPhoneLabel: "Lokatsiya, manzil va aloqa raqami", contactForLabel: "Aloqa:", routeLink: "Marshrut ↗",
+        descLabel: "Muammo tavsifi", photoAttached: "📷 Muammo rasmi biriktirilgan",
+        workerBoxTitle: "Usta rasmi va telefon raqami", workerSuggested: "Tavsiya etilgan usta", workerAssigned: "Tayinlangan usta",
+        copyBtn: "Nusxalash", callBtn: "Qo‘ng‘iroq", clickQrBadge: "CLICK QR TO‘LOV", sumLabel: "Summa:", payClickBtn: "Click orqali to‘lash",
+        recentOrders: "Oxirgi arizalar:",
+        emptyListings: "Tanlangan lokatsiya bo‘yicha e’lon topilmadi.", emptyAccounts: "Tanlangan lokatsiya bo‘yicha ishtirokchi topilmadi.",
+        toastInsufficient: "Balansda soat yetarli emas.", toastBooked: "Band qilindi!", toastHelped: "Rahmat! Soat hisobingizga qo‘shildi.",
+        toastSent: "Ariza portalga va hokimiyatga yuborildi!", toastCopied: "Raqam nusxalandi!", toastClickReady: "Click hisob-fakturasi tayyor!",
+        toastOfferPublished: "Taklif joylashtirildi!", toastReset: "Ma’lumotlar tiklandi.", toastSaved: "Profil saqlandi.", toastDone: "Ariza yopildi.",
+        portalLabel: "Portal", hokLabel: "Hokimiyat", sentTo: "Yuborilgan:",
+        hokFergana: "Farg‘ona shahar hokimligi", hokKirguli: "Qirg‘uli hokimligi", hokMargilan: "Marg‘ilon shahar hokimligi",
+        stepLabels: ["Portalga yuborildi", "Hokimiyatga yo‘naltirildi", "Mahallada ko‘rib chiqilmoqda", "Usta tayinlandi", "Bajarildi"],
+        notifStages: ["Ariza portalga yuborildi", "Ariza hokimiyatga yo‘naltirildi", "Ariza mahallaga yo‘naltirildi", "Sizga usta tayinlandi", "Ariza bajarildi"],
+        stageStatus: ["Yuborildi", "Hokimiyatda", "Mahallada", "Usta yo‘lda", "Bajarildi"],
+        cabTitle: "Shaxsiy kabinet", cabSub: "Profilingiz, yuborilgan arizalar, ularning portal va hokimiyatdagi holati.",
+        cabProfile: "Profil", cabName: "Ism", cabPhone: "Telefon", cabSave: "Saqlash",
+        cabTiles: ["Balans", "Almashinuv", "Reyting", "Arizalar"],
+        cabMyTickets: "Mening arizalarim", cabNoTickets: "Hozircha ariza yo‘q.",
+        cabNotifs: "Bildirishnomalar", cabNoNotifs: "Yangi bildirishnoma yo‘q.",
+        cabMyListings: "Mening e’lonlarim", cabNoListings: "Hozircha e’lon yo‘q.",
+        cabOpen: "Batafsil", cabMarkDone: "Bajarildi deb belgilash", cabNewRequest: "Yangi ariza",
+        moneyCards: [
+          { tag: "MahallaPulse", title: "Mahalla va shirkatlar obunasi", desc: "Boshqaruv kompaniyalari foto-arizalar va lokatsiya xaritasi orqali chaqiruvlarni boshqarish uchun obuna to‘laydi." },
+          { tag: "Ustalar", title: "Click QR orqali to‘lov", desc: "Usta chaqirilganda mijoz xizmat haqini Click QR orqali qulay to‘laydi." },
+          { tag: "Hamkorlar", title: "Qurilish do‘konlari va servislar", desc: "Ehtiyot qismlar yetkazib beruvchilar rasm orqali aniqlangan muammolarga mos buyurtma oladi." }
+        ],
+        consCards: [
+          { tag: "1-yechim", title: "Muammo va lokatsiyani matn bilan tushuntirish qiyin", desc: "Rasmsiz va lokatsiyasiz usta kerakli qismni olmasligi yoki manzilni izlab vaqt yo‘qotishi mumkin.", fix: "Yechim: aniq lokatsiya koordinatalari va muammo rasmini birga yuborish." },
+          { tag: "2-yechim", title: "Uyga kiradigan ustani oldindan bilish", desc: "Xonadon egalari usta kimligini, rasmini va telefon raqamini oldindan ko‘rishni xohlaydi.", fix: "Yechim: har bir arizada usta rasmi, telefon raqami va Click QR ko‘rsatiladi." },
+          { tag: "3-yechim", title: "Ariza qayerda qolib ketganini bilmaslik", desc: "Fuqaro yuborgan murojaat holati noma’lum bo‘lsa, ishonch yo‘qoladi.", fix: "Yechim: portal va hokimiyat bosqichlari shaxsiy kabinetda real vaqtda ko‘rinadi." }
+        ]
+      },
+      ru: {
+        htmlLang: "ru",
+        brandSub: "Фергана · Киргули · Маргилан",
+        balancePrefix: "Баланс:", hourUnit: "ч",
+        resetBtn: "Сброс", addListingBtn: "+ Добавить", cabinetBtn: "Кабинет",
+        heroKicker: "Махалля · Портал · Хокимият",
+        heroTitle: "Решайте проблемы махалли <em>в один клик</em>",
+        heroDesc: "Опишите проблему, прикрепите фото и локацию — заявка уйдёт одновременно на портал и в хокимият, а её статус вы увидите в личном кабинете.",
+        ctaHelp: "Запросить помощь", ctaCabinet: "Личный кабинет",
+        statBalance: "Баланс (ч)", statTickets: "Заявки",
+        flowYou: "Вы", flowPortal: "Портал", flowHok: "Хокимият", flowWorker: "Мастер",
+        exchangesLabel: "Обменов",
+        mapTitle: "Локация — Google Карта", mapDesc: "Выберите город или махаллю — карта переключится на нужную точку.",
+        cityFergana: "📍 Фергана", cityKirguli: "📍 Киргули", cityMargilan: "📍 Маргилан",
+        openInMaps: "Открыть в Google Картах ↗",
+        filterMahallaLabel: "1. Махалля / Локация", filterYardLabel: "2. Двор / Дом", filterAptLabel: "3. Квартира",
+        allMahallas: "Все махалли", allYards: "Все дворы и дома", allApts: "Все квартиры",
+        secExchange: "Запросы и предложения", secCabinet: "Личный кабинет", secWorkers: "Мастера", secAccounts: "Участники", secMoney: "Модель дохода", secCons: "Риски и решения",
+        tabAll: "Все", tabRequest: "Запросы помощи", tabOffer: "Предложения",
+        searchPlaceholder: "Поиск по локации, двору, квартире или проблеме...",
+        allCategories: "Все категории",
+        catPlumbing: "Сантехника и вода", catElectrical: "Электрика и свет", catIT: "IT и интернет", catMoving: "Мебель и переезд", catAppliances: "Бытовая техника",
+        workersTitle: "Наши мастера", workersDesc: "Проверенные специалисты: фото, рейтинг, тариф Click и телефон.",
+        callWorkerBtn: "Вызвать мастера", clickTariff: "Тариф Click:",
+        accountsTitle: "Счета участников", accountsDesc: "Баланс времени («1 ч = 1 ч»), число обменов и рейтинг.",
+        thMember: "Участник", thAddress: "Махалля, двор, квартира", thBalance: "Баланс времени", thExchanges: "Обменов", thRating: "Рейтинг", thStatus: "Статус",
+        statusDonor: "Активный счёт (+)", statusActive: "Активный счёт",
+        moneyTitle: "Кто зарабатывает в MahallaPulse", moneyDesc: "Внутри сообщества — банк времени, в срочных вызовах — Click QR, подписка УК и партнёры.",
+        consTitle: "Недостатки и решения", consDesc: "Ключевые риски и способы их закрытия:",
+        dispatchTitle: "Запрос помощи — на портал и в хокимият",
+        dispatchDesc: "1) Опишите проблему и прикрепите фото → 2) Заявка уходит на портал и в хокимият одновременно → 3) Следите за статусом здесь и в личном кабинете.",
+        formBoxTitle: "Отправить запрос и прикрепить фото",
+        lblMahalla: "Махалля / Локация", lblYard: "Двор / Дом", lblApt: "Квартира", lblPhone: "Ваш телефон",
+        lblCategory: "Категория", lblProblem: "Что произошло?", problemPlaceholder: "Например: течёт труба под мойкой на кухне...",
+        lblPhoto: "Фото проблемы", photoHint: "Загрузите фото — мы увидим поломку и свяжемся по указанному номеру.",
+        submitQuickBtn: "Отправить на портал и в хокимият",
+        ticketBoxTitle: "Статус заявки, мастер и Click QR",
+        modalTitle: "Новое объявление", lblType: "Тип", optRequest: "Запрос помощи", optOffer: "Предложение (Помогу)",
+        lblTitle: "Заголовок / проблема", titlePlaceholder: "Например: заменить кухонный смеситель", lblHours: "Часы", lblDesc: "Описание",
+        cancelBtn: "Отмена", publishBtn: "Опубликовать",
+        badgeBusy: "В работе", badgeOffer: "Предложение", badgeRequest: "Запрос",
+        btnAccepted: "Принято", btnBook: "Забронировать", btnHelp: "Откликнуться", btnSendAuth: "На портал + в хокимият",
+        orderLabel: "Заявка:", addrPhoneLabel: "Локация, адрес и телефон для связи", contactForLabel: "Связь:", routeLink: "Маршрут ↗",
+        descLabel: "Описание проблемы", photoAttached: "📷 Фото проблемы прикреплено",
+        workerBoxTitle: "Фото и телефон мастера", workerSuggested: "Рекомендуемый мастер", workerAssigned: "Назначенный мастер",
+        copyBtn: "Копировать", callBtn: "Позвонить", clickQrBadge: "ОПЛАТА CLICK QR", sumLabel: "Сумма:", payClickBtn: "Оплатить через Click",
+        recentOrders: "Последние заявки:",
+        emptyListings: "По выбранной локации объявлений нет.", emptyAccounts: "По выбранной локации участников нет.",
+        toastInsufficient: "Недостаточно часов на балансе.", toastBooked: "Забронировано!", toastHelped: "Спасибо! Часы добавлены на счёт.",
+        toastSent: "Заявка отправлена на портал и в хокимият!", toastCopied: "Номер скопирован!", toastClickReady: "Счёт Click готов!",
+        toastOfferPublished: "Предложение опубликовано!", toastReset: "Данные восстановлены.", toastSaved: "Профиль сохранён.", toastDone: "Заявка закрыта.",
+        portalLabel: "Портал", hokLabel: "Хокимият", sentTo: "Отправлено:",
+        hokFergana: "Хокимият города Фергана", hokKirguli: "Хокимият Киргули", hokMargilan: "Хокимият города Маргилан",
+        stepLabels: ["Отправлено на портал", "Передано в хокимият", "В махалле на рассмотрении", "Мастер назначен", "Выполнено"],
+        notifStages: ["Заявка отправлена на портал", "Заявка передана в хокимият", "Заявка передана в махаллю", "Вам назначен мастер", "Заявка выполнена"],
+        stageStatus: ["Отправлено", "В хокимияте", "В махалле", "Мастер едет", "Выполнено"],
+        cabTitle: "Личный кабинет", cabSub: "Ваш профиль, отправленные заявки и их статус на портале и в хокимияте.",
+        cabProfile: "Профиль", cabName: "Имя", cabPhone: "Телефон", cabSave: "Сохранить",
+        cabTiles: ["Баланс", "Обменов", "Рейтинг", "Заявки"],
+        cabMyTickets: "Мои заявки", cabNoTickets: "Заявок пока нет.",
+        cabNotifs: "Уведомления", cabNoNotifs: "Новых уведомлений нет.",
+        cabMyListings: "Мои объявления", cabNoListings: "Объявлений пока нет.",
+        cabOpen: "Подробнее", cabMarkDone: "Отметить выполненной", cabNewRequest: "Новая заявка",
+        moneyCards: [
+          { tag: "MahallaPulse", title: "Подписки для УК и махаллей", desc: "Управляющие компании платят подписку за приём заявок с фото и диспетчеризацию по локации." },
+          { tag: "Мастера", title: "Оплата через Click QR", desc: "При вызове мастера клиент оплачивает услугу по QR-коду через Click." },
+          { tag: "Партнёры", title: "Строительные магазины и сервисы", desc: "Поставщики получают заказы на запчасти под конкретные поломки по фото." }
+        ],
+        consCards: [
+          { tag: "Решение 1", title: "Сложно описать поломку и локацию текстом", desc: "Без фото и локации мастер может взять не те детали или потратить время на поиск адреса.", fix: "Решение: координаты на карте и фото проблемы в одной заявке." },
+          { tag: "Решение 2", title: "Доверие при визите мастера домой", desc: "Жителям важно заранее видеть фото специалиста и его номер телефона.", fix: "Решение: в каждой заявке — фото мастера, телефон и Click QR." },
+          { tag: "Решение 3", title: "Непонятно, где застряла заявка", desc: "Если статус обращения неизвестен, доверие пропадает.", fix: "Решение: этапы портала и хокимията видны в личном кабинете в реальном времени." }
+        ]
+      },
+      en: {
+        htmlLang: "en",
+        brandSub: "Fergana · Kirguli · Margilan",
+        balancePrefix: "Balance:", hourUnit: "h",
+        resetBtn: "Reset", addListingBtn: "+ Post", cabinetBtn: "Account",
+        heroKicker: "Neighborhood · Portal · Hokimiyat",
+        heroTitle: "Fix neighborhood problems <em>in one tap</em>",
+        heroDesc: "Describe the issue, attach a photo and location — your request goes to the portal and the hokimiyat (municipality) at the same time, and you track its status in your personal account.",
+        ctaHelp: "Request help", ctaCabinet: "My account",
+        statBalance: "Balance (h)", statTickets: "Tickets",
+        flowYou: "You", flowPortal: "Portal", flowHok: "Hokimiyat", flowWorker: "Worker",
+        exchangesLabel: "Exchanges",
+        mapTitle: "Location — Google Map", mapDesc: "Pick a city or mahalla — the map moves there automatically.",
+        cityFergana: "📍 Fergana", cityKirguli: "📍 Kirguli", cityMargilan: "📍 Margilan",
+        openInMaps: "Open in Google Maps ↗",
+        filterMahallaLabel: "1. Mahalla / Location", filterYardLabel: "2. Yard / House", filterAptLabel: "3. Apartment",
+        allMahallas: "All mahallas", allYards: "All yards & houses", allApts: "All apartments",
+        secExchange: "Requests & Offers", secCabinet: "My account", secWorkers: "Workers", secAccounts: "Members", secMoney: "Revenue model", secCons: "Risks & fixes",
+        tabAll: "All", tabRequest: "Help requests", tabOffer: "Offers",
+        searchPlaceholder: "Search by location, yard, apartment, or issue...",
+        allCategories: "All categories",
+        catPlumbing: "Plumbing & water", catElectrical: "Electrical & light", catIT: "IT & internet", catMoving: "Furniture & moving", catAppliances: "Home appliances",
+        workersTitle: "Our workers", workersDesc: "Verified specialists: photo, rating, Click rate and phone number.",
+        callWorkerBtn: "Call worker", clickTariff: "Click rate:",
+        accountsTitle: "Member accounts", accountsDesc: "Time balance («1h = 1h»), completed exchanges and rating.",
+        thMember: "Member", thAddress: "Mahalla, yard, apartment", thBalance: "Time balance", thExchanges: "Exchanges", thRating: "Rating", thStatus: "Status",
+        statusDonor: "Active account (+)", statusActive: "Active account",
+        moneyTitle: "Who earns money in MahallaPulse", moneyDesc: "Time bank for neighborly help; Click QR, HOA subscriptions and partners for urgent dispatches.",
+        consTitle: "Drawbacks & solutions", consDesc: "Main risks and how we address them:",
+        dispatchTitle: "Help request — to the portal and hokimiyat",
+        dispatchDesc: "1) Describe the issue and attach a photo → 2) The request goes to the portal and hokimiyat at once → 3) Track its status here and in your account.",
+        formBoxTitle: "Send request & attach photo",
+        lblMahalla: "Mahalla / Location", lblYard: "Yard / House", lblApt: "Apartment", lblPhone: "Your phone number",
+        lblCategory: "Category", lblProblem: "What happened?", problemPlaceholder: "e.g., Pipe leaking under the kitchen sink...",
+        lblPhoto: "Problem photo", photoHint: "Upload a photo — we inspect the issue and call your phone number.",
+        submitQuickBtn: "Send to portal & hokimiyat",
+        ticketBoxTitle: "Ticket status, worker & Click QR",
+        modalTitle: "New listing", lblType: "Type", optRequest: "Help request", optOffer: "Offer (I can help)",
+        lblTitle: "Title / issue", titlePlaceholder: "e.g., Replace kitchen faucet", lblHours: "Hours", lblDesc: "Details",
+        cancelBtn: "Cancel", publishBtn: "Publish",
+        badgeBusy: "In progress", badgeOffer: "Offer", badgeRequest: "Request",
+        btnAccepted: "Accepted", btnBook: "Book", btnHelp: "Offer help", btnSendAuth: "Send to portal + hokimiyat",
+        orderLabel: "Ticket:", addrPhoneLabel: "Location, address & contact phone", contactForLabel: "Contact:", routeLink: "Directions ↗",
+        descLabel: "Issue description", photoAttached: "📷 Problem photo attached",
+        workerBoxTitle: "Worker photo & phone", workerSuggested: "Suggested worker", workerAssigned: "Assigned worker",
+        copyBtn: "Copy", callBtn: "Call", clickQrBadge: "CLICK QR PAY", sumLabel: "Amount:", payClickBtn: "Pay via Click",
+        recentOrders: "Recent tickets:",
+        emptyListings: "No listings found for the selected location.", emptyAccounts: "No members found for the selected location.",
+        toastInsufficient: "Not enough hours on your balance.", toastBooked: "Booked!", toastHelped: "Thanks! Hours added to your balance.",
+        toastSent: "Ticket sent to the portal and hokimiyat!", toastCopied: "Phone number copied!", toastClickReady: "Click invoice ready!",
+        toastOfferPublished: "Offer published!", toastReset: "Data restored.", toastSaved: "Profile saved.", toastDone: "Ticket closed.",
+        portalLabel: "Portal", hokLabel: "Hokimiyat", sentTo: "Sent to:",
+        hokFergana: "Fergana City Hokimiyat", hokKirguli: "Kirguli Hokimiyat", hokMargilan: "Margilan City Hokimiyat",
+        stepLabels: ["Sent to portal", "Forwarded to hokimiyat", "Mahalla reviewing", "Worker assigned", "Completed"],
+        notifStages: ["Ticket sent to the portal", "Ticket forwarded to the hokimiyat", "Ticket forwarded to the mahalla", "A worker was assigned to you", "Ticket completed"],
+        stageStatus: ["Sent", "At hokimiyat", "At mahalla", "Worker en route", "Completed"],
+        cabTitle: "My account", cabSub: "Your profile, submitted tickets and their status at the portal and hokimiyat.",
+        cabProfile: "Profile", cabName: "Name", cabPhone: "Phone", cabSave: "Save",
+        cabTiles: ["Balance", "Exchanges", "Rating", "Tickets"],
+        cabMyTickets: "My tickets", cabNoTickets: "No tickets yet.",
+        cabNotifs: "Notifications", cabNoNotifs: "No new notifications.",
+        cabMyListings: "My listings", cabNoListings: "No listings yet.",
+        cabOpen: "Details", cabMarkDone: "Mark as completed", cabNewRequest: "New ticket",
+        moneyCards: [
+          { tag: "MahallaPulse", title: "HOA & neighborhood subscriptions", desc: "Property managers pay a subscription for photo-backed tickets and location dispatch." },
+          { tag: "Workers", title: "Payments via Click QR", desc: "When dispatching a worker, clients pay service rates via Click QR." },
+          { tag: "Partners", title: "Hardware stores & services", desc: "Parts suppliers receive targeted orders matched to photo-verified issues." }
+        ],
+        consCards: [
+          { tag: "Fix 1", title: "Hard to explain issues & locations with text alone", desc: "Without a photo and location, a worker may bring wrong parts or waste time finding the address.", fix: "Fix: map location and problem photo bundled in every ticket." },
+          { tag: "Fix 2", title: "Trust when letting a worker into your home", desc: "Residents want to see who is coming, their photo and phone number upfront.", fix: "Fix: every ticket shows worker photo, phone and Click QR." },
+          { tag: "Fix 3", title: "Not knowing where a ticket is stuck", desc: "When the status of an appeal is unknown, trust disappears.", fix: "Fix: portal and hokimiyat stages are visible in your account in real time." }
+        ]
+      }
+    };
+
+
+    const I18N_EXTRA = {
+      uz: {
+        hdrPortal: "Portal", hdrHok: "Hokimiyat", backHome: "Bosh sahifa", logoutBtn: "Chiqish", loginBtn: "Kirish", registerBtn: "Ro‘yxatdan o‘tish",
+        toRegister: "Akkaunt yo‘qmi? Ro‘yxatdan o‘ting", toLogin: "Akkauntim bor — kirish", lblFullName: "Ism familiya", lblLogin: "Login", lblPassword: "Parol",
+        loginPhoneLabel: "Telefon raqam", demoFill: "To‘ldirish", demoCitizen: "Demo: +998 90 123-45-67 / 1234", demoPortal: "Demo: portal / portal123", demoHok: "Demo: hokim / hokim123",
+        authCitizenTitle: "Shaxsiy kabinetga kirish", authPortalTitle: "Portal — xodim kirishi", authHokTitle: "Hokimiyat — xodim kirishi",
+        authError: "Login yoki parol noto‘g‘ri.", phoneExists: "Bu telefon raqam bilan akkaunt bor.", needLogin: "Avval shaxsiy kabinetga kiring.",
+        roleCitizen: "Shaxsiy kabinet", rolePortal: "Davlat portali", roleHok: "Hokimiyat", userPortal: "Portal operatori", userHok: "Hokimiyat xodimi",
+        portalTitle: "Portal — kelgan arizalar", portalSub: "Fuqarolardan tushgan arizalarni ko‘rib chiqing va tegishli hokimiyatga yo‘naltiring.",
+        hokTitle: "Hokimiyat — arizalar", hokSub: "Portaldan kelgan arizalarni qabul qiling va tegishli mahallaga yo‘naltiring.",
+        staffTiles: ["Jami", "Yangi", "Jarayonda", "Bajarilgan"], fAll: "Barchasi", fNew: "Yangi", fWork: "Jarayonda", fDone: "Bajarilgan",
+        allRegions: "Barcha hududlar", staffSearch: "ID, ism, manzil bo‘yicha qidirish...", citizenLabel: "Fuqaro",
+        actForward: "Hokimiyatga yo‘naltirish", actReview: "Mahallaga yo‘naltirish", actAssign: "Usta tayinlash", actComplete: "Bajarildi deb belgilash",
+        toastStage: "Holat yangilandi.", toastWelcome: "Xush kelibsiz!", assignedWorker: "Usta:", doneNote: "Yakunlangan",
+        hdrMah: "Mahalla", flowMah: "Mahalla", mahLabel: "Mahalla", roleMah: "Mahalla fuqarolar yig‘ini", userMah: "Mahalla raisi",
+        authMahTitle: "Mahalla — xodim kirishi", demoMah: "Demo: mahalla / mahalla123",
+        mahTitle: "Mahalla — arizalar", mahSub: "Hokimiyat yo‘naltirgan arizalarni ko‘ring, usta tayinlang va bajarilganini tasdiqlang.",
+        toastOwn: "O‘zingizning e’loningizga javob bera olmaysiz.", toastDup: "Bu e’lon uchun ariza allaqachon yuborilgan.",
+        confirmReset: "Barcha ma’lumotlar o‘chirilib, demo holatiga qaytariladi. Davom etasizmi?",
+        badPhone: "Telefon raqam noto‘g‘ri (masalan: +998 90 123-45-67).", badPass: "Parol kamida 4 belgidan iborat bo‘lsin.",
+        toastNewNotif: "Yangi bildirishnoma!", waitLabel: "Kutilmoqda:", overdue: "Muddat o‘tdi (24 soat+)"
+      },
+      ru: {
+        hdrPortal: "Портал", hdrHok: "Хокимият", backHome: "На главную", logoutBtn: "Выйти", loginBtn: "Войти", registerBtn: "Регистрация",
+        toRegister: "Нет аккаунта? Зарегистрируйтесь", toLogin: "Уже есть аккаунт — войти", lblFullName: "Имя и фамилия", lblLogin: "Логин", lblPassword: "Пароль",
+        loginPhoneLabel: "Номер телефона", demoFill: "Заполнить", demoCitizen: "Демо: +998 90 123-45-67 / 1234", demoPortal: "Демо: portal / portal123", demoHok: "Демо: hokim / hokim123",
+        authCitizenTitle: "Вход в личный кабинет", authPortalTitle: "Портал — вход для сотрудников", authHokTitle: "Хокимият — вход для сотрудников",
+        authError: "Неверный логин или пароль.", phoneExists: "Аккаунт с таким номером уже есть.", needLogin: "Сначала войдите в личный кабинет.",
+        roleCitizen: "Личный кабинет", rolePortal: "Государственный портал", roleHok: "Хокимият", userPortal: "Оператор портала", userHok: "Сотрудник хокимията",
+        portalTitle: "Портал — поступившие заявки", portalSub: "Рассмотрите заявки жителей и передайте их в соответствующий хокимият.",
+        hokTitle: "Хокимият — заявки", hokSub: "Принимайте заявки с портала и передавайте их в соответствующую махаллю.",
+        staffTiles: ["Всего", "Новые", "В работе", "Выполнено"], fAll: "Все", fNew: "Новые", fWork: "В работе", fDone: "Выполнено",
+        allRegions: "Все районы", staffSearch: "Поиск по ID, имени, адресу...", citizenLabel: "Житель",
+        actForward: "Передать в хокимият", actReview: "Передать в махаллю", actAssign: "Назначить мастера", actComplete: "Отметить выполненной",
+        toastStage: "Статус обновлён.", toastWelcome: "Добро пожаловать!", assignedWorker: "Мастер:", doneNote: "Завершено",
+        hdrMah: "Махалля", flowMah: "Махалля", mahLabel: "Махалля", roleMah: "Сход граждан махалли", userMah: "Председатель махалли",
+        authMahTitle: "Махалля — вход для сотрудников", demoMah: "Демо: mahalla / mahalla123",
+        mahTitle: "Махалля — заявки", mahSub: "Просматривайте заявки, переданные хокимиятом, назначайте мастера и подтверждайте выполнение.",
+        toastOwn: "Нельзя откликнуться на собственное объявление.", toastDup: "По этому объявлению заявка уже отправлена.",
+        confirmReset: "Все данные будут удалены и возвращены к демо-состоянию. Продолжить?",
+        badPhone: "Неверный номер телефона (например: +998 90 123-45-67).", badPass: "Пароль — не менее 4 символов.",
+        toastNewNotif: "Новое уведомление!", waitLabel: "Ожидает:", overdue: "Просрочено (24 ч+)"
+      },
+      en: {
+        hdrPortal: "Portal", hdrHok: "Hokimiyat", backHome: "Home", logoutBtn: "Log out", loginBtn: "Log in", registerBtn: "Sign up",
+        toRegister: "No account? Sign up", toLogin: "I have an account — log in", lblFullName: "Full name", lblLogin: "Login", lblPassword: "Password",
+        loginPhoneLabel: "Phone number", demoFill: "Fill in", demoCitizen: "Demo: +998 90 123-45-67 / 1234", demoPortal: "Demo: portal / portal123", demoHok: "Demo: hokim / hokim123",
+        authCitizenTitle: "Log in to your account", authPortalTitle: "Portal — staff login", authHokTitle: "Hokimiyat — staff login",
+        authError: "Wrong login or password.", phoneExists: "An account with this phone already exists.", needLogin: "Please log in to your account first.",
+        roleCitizen: "Personal account", rolePortal: "Government portal", roleHok: "Hokimiyat", userPortal: "Portal operator", userHok: "Hokimiyat staff",
+        portalTitle: "Portal — incoming tickets", portalSub: "Review resident tickets and forward them to the right hokimiyat.",
+        hokTitle: "Hokimiyat — tickets", hokSub: "Accept tickets forwarded by the portal and pass them to the right mahalla.",
+        staffTiles: ["Total", "New", "In progress", "Completed"], fAll: "All", fNew: "New", fWork: "In progress", fDone: "Completed",
+        allRegions: "All districts", staffSearch: "Search by ID, name, address...", citizenLabel: "Resident",
+        actForward: "Forward to hokimiyat", actReview: "Forward to mahalla", actAssign: "Assign worker", actComplete: "Mark as completed",
+        toastStage: "Status updated.", toastWelcome: "Welcome!", assignedWorker: "Worker:", doneNote: "Completed",
+        hdrMah: "Mahalla", flowMah: "Mahalla", mahLabel: "Mahalla", roleMah: "Mahalla council", userMah: "Mahalla chairman",
+        authMahTitle: "Mahalla — staff login", demoMah: "Demo: mahalla / mahalla123",
+        mahTitle: "Mahalla — tickets", mahSub: "Review tickets forwarded by the hokimiyat, assign a worker and confirm completion.",
+        toastOwn: "You can't respond to your own listing.", toastDup: "A ticket was already sent for this listing.",
+        confirmReset: "All data will be erased and restored to the demo state. Continue?",
+        badPhone: "Invalid phone number (e.g. +998 90 123-45-67).", badPass: "Password must be at least 4 characters.",
+        toastNewNotif: "New notification!", waitLabel: "Waiting:", overdue: "Overdue (24h+)"
+      }
+    };
+    Object.keys(I18N_EXTRA).forEach((l) => Object.assign(I18N[l], I18N_EXTRA[l]));
+
+    const CITY_COORDS = {
+      fergana: { lat: 40.3842, lng: 71.7843, zoom: 13 },
+      kirguli: { lat: 40.4281, lng: 71.7685, zoom: 14 },
+      margilan: { lat: 40.4711, lng: 71.7247, zoom: 13 }
+    };
+
+    const MAHALLA_COORDS = {
+      "Qirg‘uli · Qirg‘uli mahallasi": "40.4281, 71.7685",
+      "Qirg‘uli · Yangi asr mahallasi": "40.4325, 71.7730",
+      "Qirg‘uli · Guliston mahallasi": "40.4230, 71.7640",
+      "Qirg‘uli · Istiqlol mahallasi": "40.4350, 71.7615",
+      "Qirg‘uli · Bahor mahallasi": "40.4210, 71.7755",
+      "Farg‘ona · Markaz mahallasi": "40.3842, 71.7843",
+      "Farg‘ona · Aerodrom mahallasi": "40.3712, 71.7510",
+      "Farg‘ona · Bobur mahallasi": "40.3895, 71.7920",
+      "Farg‘ona · Mustaqillik mahallasi": "40.3790, 71.7760",
+      "Farg‘ona · Navro‘z mahallasi": "40.3940, 71.7810",
+      "Farg‘ona · Farg‘ona yo‘li mahallasi": "40.4050, 71.7720",
+      "Farg‘ona · Shodlik mahallasi": "40.3755, 71.7960",
+      "Marg‘ilon · Ipakchi mahallasi": "40.4711, 71.7247",
+      "Marg‘ilon · Burhoniddin Marg‘iloniy mahallasi": "40.4660, 71.7180",
+      "Marg‘ilon · Pillakash mahallasi": "40.4765, 71.7310",
+      "Marg‘ilon · Chorsu mahallasi": "40.4690, 71.7295",
+      "Marg‘ilon · Zahmatkash mahallasi": "40.4810, 71.7190",
+      "Marg‘ilon · Tinchlik mahallasi": "40.4620, 71.7350"
+    };
+    const MAHALLAS = Object.keys(MAHALLA_COORDS);
+
+    const YARDS = ["1-hovli, 12-uy", "2-hovli, 7-uy", "3-hovli, 19-uy", "4-hovli, 5-uy", "5-hovli, 24-uy"];
+    const APTS = ["12-xonadon", "14-xonadon", "28-xonadon", "36-xonadon", "42-xonadon", "58-xonadon", "74-xonadon"];
+    const CATEGORY_KEYS = ["plumbing", "electrical", "it", "moving", "appliances"];
+    const CAT_ICON = { plumbing: "🚰", electrical: "⚡", it: "📶", moving: "📦", appliances: "🧺" };
+    const STEP_ICONS = ["🌐", "🏛", "🔎", "🛠", "✓"];
+
+    const $ = (id) => document.getElementById(id);
+
+    function cityOfMahalla(m) {
+      const s = String(m || "");
+      if (s.startsWith("Qirg‘uli")) return "kirguli";
+      if (s.startsWith("Marg‘ilon")) return "margilan";
+      return "fergana";
+    }
+    function hokName(cityKey, lang = state.lang) {
+      const tr = I18N[lang] || I18N.uz;
+      return cityKey === "kirguli" ? tr.hokKirguli : cityKey === "margilan" ? tr.hokMargilan : tr.hokFergana;
+    }
+    function getCategoryLabel(catKey, lang = state.lang) {
+      const tr = I18N[lang] || I18N.uz;
+      return ({ plumbing: tr.catPlumbing, electrical: tr.catElectrical, it: tr.catIT, moving: tr.catMoving, appliances: tr.catAppliances })[catKey] || tr.catPlumbing;
+    }
+    function getCityLabel(cityKey, lang = state.lang) {
+      const tr = I18N[lang] || I18N.uz;
+      const s = cityKey === "kirguli" ? tr.cityKirguli : cityKey === "margilan" ? tr.cityMargilan : tr.cityFergana;
+      return s.replace("📍 ", "");
+    }
+
+    function svgUri(svg) { return "data:image/svg+xml;utf8," + encodeURIComponent(svg); }
+
+    function makeWorkerAvatarSvg(bg1, bg2, badgeText) {
+      return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="160" height="160" rx="80" fill="url(#g)"/>
+        <circle cx="80" cy="60" r="26" fill="rgba(255,255,255,0.94)"/>
+        <path d="M34 142 C34 108, 126 108, 126 142" fill="rgba(255,255,255,0.94)"/>
+        <rect x="24" y="118" width="112" height="24" rx="12" fill="#06100e"/>
+        <text x="80" y="134" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2ee6a6" text-anchor="middle">${badgeText}</text>
+      </svg>`);
+    }
+
+    function makeSampleProblemPhoto(title, subtitle) {
+      const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      title = esc(title); subtitle = esc(subtitle);
+      return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+        <rect width="640" height="300" fill="#0f1f1b"/>
+        <rect x="24" y="24" width="592" height="252" rx="16" fill="none" stroke="#2ee6a6" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="320" y="120" font-family="Arial, sans-serif" font-size="30" fill="#2ee6a6" text-anchor="middle">📷</text>
+        <text x="320" y="175" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+        <text x="320" y="205" font-family="Arial, sans-serif" font-size="14" fill="#8fa8a0" text-anchor="middle">${subtitle}</text>
+      </svg>`);
+    }
+
+    // Eslatma: bu QR namunaviy (dekorativ). Haqiqiy to‘lov uchun Click merchant integratsiyasi kerak.
+    function makeClickQrSvg(seedText) {
+      const size = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) { hash ^= seedText.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const finderPixel = (r, c) => {
+        const lr = r < 7 ? r : r - (size - 7);
+        const lc = c < 7 ? c : c - (size - 7);
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        return lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+      };
+      let cells = "";
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        const dark = isFinder(r, c) ? finderPixel(r, c) : (((hash >>> ((r * 7 + c * 13) % 24)) ^ (r * 31 + c * 17)) & 3) <= 1;
+        if (dark) cells += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#06100e"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><rect width="25" height="25" fill="#ffffff"/>${cells}<rect x="9.5" y="10.2" width="6" height="4.6" rx="1" fill="#1ea0ff"/><text x="12.5" y="13.3" font-family="Arial, sans-serif" font-size="2.3" font-weight="bold" fill="#ffffff" text-anchor="middle">CLICK</text></svg>`;
+    }
+
+    const WORKERS_BY_CATEGORY = {
+      plumbing: { name: "Rustam aka", role: { uz: "Navbatchi santexnik", ru: "Дежурный сантехник", en: "Duty plumber" }, phone: "+998 90 364-12-85", experience: { uz: "11 yil tajriba · truba, kran, smesitel", ru: "Опыт 11 лет · трубы, краны, смесители", en: "11 yrs exp · pipes, valves, faucets" }, tariffSum: "50 000 UZS", rating: "4.9", avatar: makeWorkerAvatarSvg("#2ee6a6", "#0b7f58", "PLUMBER") },
+      electrical: { name: "Otabek M.", role: { uz: "Elektrik usta", ru: "Мастер-электрик", en: "Electrician" }, phone: "+998 91 152-44-19", experience: { uz: "8 yil tajriba · avtomat, rozetka, sim", ru: "Опыт 8 лет · автоматы, розетки, проводка", en: "8 yrs exp · breakers, outlets, wiring" }, tariffSum: "60 000 UZS", rating: "4.9", avatar: makeWorkerAvatarSvg("#f5c46b", "#e0663a", "ELECTRIC") },
+      it: { name: "Sardor T.", role: { uz: "IT va Wi-Fi mutaxassisi", ru: "IT и Wi-Fi специалист", en: "IT & Wi-Fi specialist" }, phone: "+998 93 730-88-41", experience: { uz: "6 yil tajriba · Wi-Fi router, kompyuter", ru: "Опыт 6 лет · Wi-Fi роутеры, ПК", en: "6 yrs exp · Wi-Fi routers, PCs" }, tariffSum: "45 000 UZS", rating: "5.0", avatar: makeWorkerAvatarSvg("#a78bfa", "#5cc8ff", "IT PRO") },
+      moving: { name: "Jamshid B.", role: { uz: "Yuk tashish va mebel", ru: "Переезд и сборка мебели", en: "Moving & furniture" }, phone: "+998 94 441-09-77", experience: { uz: "7 yil tajriba · ko‘chirish va yig‘ish", ru: "Опыт 7 лет · перевозка и сборка", en: "7 yrs exp · transport & assembly" }, tariffSum: "80 000 UZS", rating: "4.8", avatar: makeWorkerAvatarSvg("#12b886", "#5cc8ff", "MOVING") },
+      appliances: { name: "Baxtiyor aka", role: { uz: "Maishiy texnika ustasi", ru: "Мастер бытовой техники", en: "Appliance technician" }, phone: "+998 99 815-63-20", experience: { uz: "14 yil tajriba · kir yuvish, muzlatgich", ru: "Опыт 14 лет · стиральные машины, холодильники", en: "14 yrs exp · washers, fridges" }, tariffSum: "70 000 UZS", rating: "4.9", avatar: makeWorkerAvatarSvg("#ff7a90", "#f5c46b", "REPAIR") }
+    };
+
+    const NOW0 = Date.now();
+    const DEFAULT_STATE = {
+      lang: "uz",
+      theme: "light",
+      nextTicketSeq: 2046,
+      activeTicketId: "MP-2045",
+      tickets: [
+        {
+          id: "MP-2045", userId: "azizbek", portalId: "PRT-2026-02045", hokId: "HK-QRG-2045", city: "kirguli",
+          mahalla: "Qirg‘uli · Qirg‘uli mahallasi", yard: "1-hovli, 12-uy", apt: "14-xonadon", coords: "40.4281, 71.7685",
+          clientPhone: "+998 90 123-45-67", categoryKey: "plumbing",
+          problem: "Oshxonadagi rakovina ostidan suv oqyapti, sifon va qistirmani almashtirish kerak.",
+          photoDataUrl: makeSampleProblemPhoto("MP-2045 · Plumbing", "Qirg‘uli · 1-hovli, 12-uy · 14-xonadon"),
+          createdTs: NOW0 - 3600e3, stage: 3, stageTs: [NOW0 - 3600e3, NOW0 - 3590e3, NOW0 - 3500e3, NOW0 - 3400e3], done: false
+        },
+        {
+          id: "MP-2044", userId: "malika", portalId: "PRT-2026-02044", hokId: "HK-FRG-2044", city: "fergana",
+          mahalla: "Farg‘ona · Aerodrom mahallasi", yard: "2-hovli, 7-uy", apt: "28-xonadon", coords: "40.3712, 71.7510",
+          clientPhone: "+998 91 555-19-88", categoryKey: "electrical",
+          problem: "Oshxonadagi rozetka ishlamayapti va choynak yoqilganda avtomat o‘chmoqda.",
+          photoDataUrl: makeSampleProblemPhoto("MP-2044 · Electrical", "Farg‘ona · Aerodrom · 28-xonadon"),
+          createdTs: NOW0 - 86400e3, stage: 4, stageTs: [NOW0 - 86400e3, NOW0 - 86300e3, NOW0 - 85000e3, NOW0 - 80000e3, NOW0 - 70000e3], done: true
+        }
+      ],
+      notifications: [
+        { id: 1, userId: "azizbek", ts: NOW0 - 3500e3, ticketId: "MP-2045", stage: 2, read: true },
+        { id: 2, userId: "azizbek", ts: NOW0 - 3400e3, ticketId: "MP-2045", stage: 3, read: true }
+      ],
+      members: [
+        { id: "azizbek", name: "Azizbek Karimov", phone: "+998 90 123-45-67", password: "1234", mahalla: "Qirg‘uli · Qirg‘uli mahallasi", yard: "1-hovli, 12-uy", apt: "14-xonadon", balance: 3.5, completed: 7, rating: 4.9, role: "Resident" },
+        { id: "rustam", name: "Rustam aka", mahalla: "Qirg‘uli · Qirg‘uli mahallasi", yard: "1-hovli, 12-uy", apt: "36-xonadon", balance: 8.5, completed: 19, rating: 4.9, role: "Plumber" },
+        { id: "malika", name: "Malika R.", phone: "+998 91 555-19-88", password: "1234", mahalla: "Farg‘ona · Aerodrom mahallasi", yard: "2-hovli, 7-uy", apt: "28-xonadon", balance: 4.5, completed: 9, rating: 5.0, role: "Resident" },
+        { id: "jamshid", name: "Jamshid B.", mahalla: "Marg‘ilon · Ipakchi mahallasi", yard: "3-hovli, 19-uy", apt: "42-xonadon", balance: 3.0, completed: 6, rating: 4.8, role: "Moving & Furniture" },
+        { id: "otabek", name: "Otabek M.", mahalla: "Farg‘ona · Markaz mahallasi", yard: "4-hovli, 5-uy", apt: "58-xonadon", balance: 6.0, completed: 14, rating: 4.9, role: "Electrician" }
+      ],
+      listings: [
+        { id: 1, type: "request", title: "Moyka ostidan kran va qistirma oqyapti", categoryKey: "plumbing", hours: 1.0, author: "Azizbek Karimov", rating: 4.9, mahalla: "Qirg‘uli · Qirg‘uli mahallasi", yard: "1-hovli, 12-uy", apt: "14-xonadon", description: "Kran-buksani almashtirib, suv oqishini bartaraf etish kerak.", status: "open" },
+        { id: 2, type: "request", title: "Yo‘lakda rozetka uchqun chiqaryapti", categoryKey: "electrical", hours: 1.0, author: "Malika R.", rating: 5.0, mahalla: "Farg‘ona · Aerodrom mahallasi", yard: "2-hovli, 7-uy", apt: "28-xonadon", description: "Kontaktlarni tekshirish va yangi rozetka o‘rnatish kerak.", status: "open" },
+        { id: 3, type: "request", title: "Shkaf va komodni qo‘shni hovliga ko‘chirish", categoryKey: "moving", hours: 1.5, author: "Jamshid B.", rating: 4.8, mahalla: "Marg‘ilon · Ipakchi mahallasi", yard: "3-hovli, 19-uy", apt: "42-xonadon", description: "Mebelni yuklash va qo‘shni hovliga ko‘chirishga yordam kerak.", status: "open" },
+        { id: 4, type: "offer", title: "Wi-Fi routerni sozlab, noutbukni tezlashtiraman", categoryKey: "it", hours: 1.0, author: "Sardor T.", rating: 4.9, mahalla: "Qirg‘uli · Yangi asr mahallasi", yard: "5-hovli, 24-uy", apt: "74-xonadon", description: "Internet tezligini sozlash, parol qo‘yish va tizimni tozalash.", status: "open" }
+      ]
+    };
+
+    let state = loadState();
+    let activeType = "all";
+    let activeCategoryKey = "all";
+    let filterMahalla = "all", filterYard = "all", filterApt = "all";
+    let searchQuery = "";
+    let pendingProblemPhotoDataUrl = "";
+    let currentMapState = { coords: "40.3842, 71.7843", label: "Farg‘ona", zoom: 13, cityKey: "fergana" };
+
+    const t = () => I18N[state.lang] || I18N.uz;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const s = JSON.parse(raw);
+        return Object.assign(structuredClone(DEFAULT_STATE), s);
+      } catch { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch {
+        // Xotira to‘lsa — eski arizalar rasmlarini olib tashlab qayta urinamiz
+        try {
+          state.tickets.forEach((tk, i) => { if (i > 1 && tk.photoDataUrl && tk.photoDataUrl.startsWith("data:image/jpeg")) tk.photoDataUrl = makeSampleProblemPhoto(tk.id, tk.mahalla); });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch { /* ignore */ }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+    function formatHours(val) { return Number(val).toFixed(1).replace(/\.0$/, "") + " " + t().hourUnit; }
+    function fmtTs(ts) {
+      return new Date(ts).toLocaleString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+    function initials(name) { return String(name).split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase(); }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 3400);
+    }
+
+    /* ---------------- Map ---------------- */
+    function focusMap(coordsStr, labelText, zoom = 15, forceCity = "") {
+      const cleanCoords = String(coordsStr || "40.3842, 71.7843").replace(/\s+/g, "");
+      const cityKey = forceCity || cityOfMahalla(labelText);
+      currentMapState = { coords: coordsStr, label: labelText, zoom, cityKey };
+      const iframe = $("mainMapFrame");
+      if (iframe) iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(cleanCoords)}&z=${zoom}&output=embed`;
+      $("mapCurrentLabel").textContent = `📍 ${labelText} · ${coordsStr}`;
+      $("mapExternalLink").href = `https://www.google.com/maps?q=${encodeURIComponent(cleanCoords)}`;
+      document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.city === cityKey));
+    }
+
+    /* ---------------- Tickets, portal & hokimiyat ---------------- */
+    function ticketStage(tk) { return tk.done ? 4 : (tk.stage || 0); }
+
+    async function postJson(url, payload) {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(res.status);
+      return res.json().catch(() => ({}));
+    }
+
+    // Arizani portal va hokimiyatga yuboradi. API manzillari CONFIG’da bo‘sh bo‘lsa — demo rejim.
+    async function sendToAuthorities(tk) {
+      const payload = {
+        ticketId: tk.id, portalId: tk.portalId, hokimiyatId: tk.hokId,
+        hokimiyat: hokName(tk.city, "uz"), mahallaId: mahId(tk),
+        mahalla: tk.mahalla, yard: tk.yard, apartment: tk.apt, coordinates: tk.coords,
+        category: tk.categoryKey, problem: tk.problem, phone: tk.clientPhone,
+        photo: tk.photoDataUrl && tk.photoDataUrl.startsWith("data:image/jpeg") ? tk.photoDataUrl : null,
+        createdAt: new Date(tk.createdTs).toISOString()
+      };
+      const jobs = [];
+      if (CONFIG.PORTAL_ENDPOINT) jobs.push(postJson(CONFIG.PORTAL_ENDPOINT, payload));
+      if (CONFIG.HOKIMIYAT_ENDPOINT) jobs.push(postJson(CONFIG.HOKIMIYAT_ENDPOINT, payload));
+      if (CONFIG.MAHALLA_ENDPOINT) jobs.push(postJson(CONFIG.MAHALLA_ENDPOINT, payload));
+      if (jobs.length) await Promise.allSettled(jobs);
+    }
+
+    function pushNotification(userId, ticketId, stage) {
+      state.notifications.unshift({ id: Date.now() + Math.random(), ts: Date.now(), userId, ticketId, stage, read: false });
+      state.notifications = state.notifications.slice(0, 40);
+    }
+
+    function createDispatchTicket({ mahalla, yard, apt, clientPhone, categoryKey, problem, photoDataUrl }) {
+      const seq = state.nextTicketSeq++;
+      const ticketId = `MP-${seq}`;
+      const city = cityOfMahalla(mahalla);
+      const coords = MAHALLA_COORDS[mahalla] || "40.3842, 71.7843";
+      const prefix = city === "kirguli" ? "QRG" : city === "margilan" ? "MRG" : "FRG";
+      const ticket = {
+        id: ticketId,
+        portalId: `PRT-${new Date().getFullYear()}-${String(seq).padStart(5, "0")}`,
+        hokId: `HK-${prefix}-${seq}`,
+        mahId: `MH-${prefix}-${seq}`,
+        city, mahalla, yard, apt, coords,
+        clientPhone: clientPhone || getCurrentUser().phone,
+        categoryKey: categoryKey || "plumbing",
+        problem,
+        photoDataUrl: photoDataUrl || makeSampleProblemPhoto(`${ticketId} · ${getCategoryLabel(categoryKey, "en")}`, `${mahalla} · ${yard} · ${apt}`),
+        createdTs: Date.now(), stage: 0, stageTs: [Date.now()], done: false, userId: getCurrentUser().id
+      };
+      state.tickets.unshift(ticket);
+      state.activeTicketId = ticketId;
+      pushNotification(ticket.userId, ticketId, 0);
+      saveState();
+      sendToAuthorities(ticket).catch(() => {});
+      focusMap(coords, `${mahalla} · ${apt}`, 16);
+      renderAll(false);
+      $("bottomDispatch").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`${t().toastSent} (${ticket.portalId} · ${ticket.hokId})`);
+      return ticketId;
+    }
+
+    // Xodimlar (portal / hokimiyat) yoki fuqaro arizaning holatini o‘zgartiradi
+    function setStage(id, s) {
+      const tk = state.tickets.find((x) => x.id === id);
+      if (!tk || s <= ticketStage(tk)) return;
+      tk.stage = s;
+      tk.stageTs = tk.stageTs || [];
+      tk.stageTs[s] = Date.now();
+      if (s >= 4) tk.done = true;
+      pushNotification(tk.userId, tk.id, s);
+      saveState();
+      renderAll(false);
+      showToast(t().toastStage);
+    }
+
+    function timelineHtml(tk) {
+      const tr = t();
+      const s = ticketStage(tk);
+      return `<ol class="steps">${tr.stepLabels.map((label, i) => {
+        const cls = tk.done || i <= s ? "done" : i === s + 1 ? "current" : "";
+        let sub = "";
+        if (i === 0) sub = tk.portalId;
+        if (i === 1) sub = tk.hokId;
+        if (i >= 2 && tk.stageTs && tk.stageTs[i]) sub = fmtTs(tk.stageTs[i]);
+        return `<li class="step ${cls}"><span class="dot">${cls === "done" ? "✓" : ""}</span><b>${escapeHtml(label)}</b>${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</li>`;
+      }).join("")}</ol>`;
+    }
+
+    function mahName(tk) { return String(tk.mahalla || "").split(" · ")[1] || tk.mahalla; }
+    function mahId(tk) { return tk.mahId || ("MH-" + String(tk.id).replace(/^MP-/, "")); }
+    function validPhone(p) { return String(p || "").replace(/\D/g, "").length >= 9; }
+    function waitHtml(tk) {
+      const tr = t();
+      const h = (Date.now() - tk.createdTs) / 3.6e6;
+      const over = h > 24;
+      return `<p class="muted" style="margin-top:6px;${over ? "color:var(--rose);font-weight:700;" : ""}">⏱ ${escapeHtml(tr.waitLabel)} ${h.toFixed(1)} ${escapeHtml(tr.hourUnit)}${over ? " · " + escapeHtml(tr.overdue) : ""}</p>`;
+    }
+
+    function routeBoxHtml(tk) {
+      const tr = t();
+      return `<div class="route-box">
+        <div class="route-item"><span class="route-ico">🌐</span><div><small>${escapeHtml(tr.portalLabel)}</small><b>mahallapulse · portal</b><code>${escapeHtml(tk.portalId)}</code></div></div>
+        <div class="route-item"><span class="route-ico">🏛</span><div><small>${escapeHtml(tr.hokLabel)}</small><b>${escapeHtml(hokName(tk.city))}</b><code>${escapeHtml(tk.hokId)}</code></div></div>
+        <div class="route-item"><span class="route-ico">🏘</span><div><small>${escapeHtml(tr.mahLabel)}</small><b>${escapeHtml(mahName(tk))}</b><code>${escapeHtml(mahId(tk))}</code></div></div>
+      </div>`;
+    }
+
+    /* ---------------- Photo ---------------- */
+    function fileToDataUrl(file, max = 900) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const k = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ---------------- Selects ---------------- */
+    function fillSelect(id, html, keep) {
+      const el = $(id);
+      const prev = keep ? el.value : "";
+      el.innerHTML = html;
+      if (prev && [...el.options].some((o) => o.value === prev)) el.value = prev;
+    }
+    function populateSelects() {
+      const tr = t();
+      const mOpts = MAHALLAS.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+      const yOpts = YARDS.map((y) => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join("");
+      const aOpts = APTS.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
+      const cOpts = CATEGORY_KEYS.map((k) => `<option value="${k}">${escapeHtml(getCategoryLabel(k))}</option>`).join("");
+
+      fillSelect("mahallaFilter", `<option value="all">${escapeHtml(tr.allMahallas)}</option>` + mOpts, false); $("mahallaFilter").value = filterMahalla;
+      fillSelect("yardFilter", `<option value="all">${escapeHtml(tr.allYards)}</option>` + yOpts, false); $("yardFilter").value = filterYard;
+      fillSelect("aptFilter", `<option value="all">${escapeHtml(tr.allApts)}</option>` + aOpts, false); $("aptFilter").value = filterApt;
+      fillSelect("qMahalla", mOpts, true); fillSelect("mahallaSelect", mOpts, true);
+      fillSelect("qYard", yOpts, true); fillSelect("yardSelect", yOpts, true);
+      fillSelect("qCategory", cOpts, true); fillSelect("categorySelect", cOpts, true);
+      fillSelect("typeSelect", `<option value="request">${escapeHtml(tr.optRequest)}</option><option value="offer">${escapeHtml(tr.optOffer)}</option>`, true);
+
+      const me = getCurrentUser();
+      if (isLoggedIn() && !$("qMahalla").dataset.init) {
+        $("qMahalla").value = me.mahalla; $("qYard").value = me.yard; $("qApt").value = me.apt; $("qClientPhone").value = me.phone || "";
+        $("mahallaSelect").value = me.mahalla; $("yardSelect").value = me.yard;
+        $("qMahalla").dataset.init = "1";
+      }
+    }
+
+    /* ---------------- Renders ---------------- */
+    function sessionUserId() { try { return localStorage.getItem(SESS.citizen) || ""; } catch { return ""; } }
+    function isLoggedIn() { return state.members.some((m) => m.id === sessionUserId()); }
+    function getCurrentUser() { return state.members.find((m) => m.id === sessionUserId()) || state.members[0]; }
+    function myTickets() { return isLoggedIn() ? state.tickets.filter((tk) => tk.userId === getCurrentUser().id) : []; }
+    function myNotifs() { return isLoggedIn() ? state.notifications.filter((n) => n.userId === getCurrentUser().id) : []; }
+    function openView(v) {
+      const base = location.href.split("#")[0];
+      const url = v ? `${base}#/${v}` : base;
+      const w = window.open(url, "mp_" + (v || "main"));
+      if (!w) location.href = url;
+    }
+    function requireLogin() {
+      if (isLoggedIn()) return true;
+      showToast(t().needLogin);
+      openView("cabinet");
+      return false;
+    }
+
+    function renderHeaderAndStats() {
+      const tr = t();
+      const li = isLoggedIn();
+      const me = getCurrentUser();
+      $("balanceDisplay").textContent = li ? `${tr.balancePrefix} ${formatHours(me.balance)}` : `${tr.balancePrefix} —`;
+      $("completedCount").textContent = li ? me.completed : "—";
+      $("heroBalance").textContent = li ? Number(me.balance).toFixed(1).replace(/\.0$/, "") : "—";
+      $("heroTickets").textContent = myTickets().length;
+      $("headerAvatar").textContent = li ? initials(me.name) : "👤";
+      $("cabLabel").textContent = li ? me.name.split(" ")[0] : tr.loginBtn;
+      const unread = myNotifs().filter((n) => !n.read).length;
+      const b = $("notifBadge");
+      b.textContent = unread > 9 ? "9+" : unread;
+      b.classList.toggle("show", unread > 0);
+    }
+
+    function renderCategories() {
+      const container = $("categoryChips");
+      container.innerHTML = "";
+      [{ key: "all", label: t().allCategories }, ...CATEGORY_KEYS.map((k) => ({ key: k, label: `${CAT_ICON[k]} ${getCategoryLabel(k)}` }))].forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = `cat-chip ${activeCategoryKey === item.key ? "active" : ""}`;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => { activeCategoryKey = item.key; renderCategories(); renderListings(); });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderWorkersCatalog() {
+      const tr = t();
+      const grid = $("workersCatalogGrid");
+      grid.innerHTML = "";
+      CATEGORY_KEYS.forEach((catKey) => {
+        const w = WORKERS_BY_CATEGORY[catKey];
+        const card = document.createElement("div");
+        card.className = "card worker-card-lg";
+        card.innerHTML = `
+          <img class="worker-avatar-lg" src="${escapeHtml(w.avatar)}" alt="${escapeHtml(w.name)}" />
+          <span class="pill">${CAT_ICON[catKey]} ${escapeHtml(getCategoryLabel(catKey))}</span>
+          <h3 style="font-size:1.05rem;">${escapeHtml(w.name)}</h3>
+          <div style="color:var(--gold); font-weight:700; font-size:0.86rem;">${escapeHtml(w.role[state.lang] || w.role.uz)} · ★ ${w.rating}</div>
+          <p class="muted">${escapeHtml(w.experience[state.lang] || w.experience.uz)}</p>
+          <div class="worker-phone">📞 ${escapeHtml(w.phone)}</div>
+          <div class="muted" style="color:var(--gold); font-weight:700;">${escapeHtml(tr.clickTariff)} ${escapeHtml(w.tariffSum)}</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:4px;">${escapeHtml(tr.callWorkerBtn)}</button>`;
+        card.querySelector("button").addEventListener("click", () => {
+          $("qCategory").value = catKey;
+          $("bottomDispatch").scrollIntoView({ behavior: "smooth" });
+          showToast(`${w.name} · ${w.phone}`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function handleExchange(id) {
+      if (!requireLogin()) return;
+      const item = state.listings.find((l) => l.id === id);
+      const me = getCurrentUser();
+      if (!item || item.status !== "open") return;
+      if (item.author === me.name) { showToast(t().toastOwn); return; }
+      const other = state.members.find((m) => m.name === item.author && m.id !== me.id);
+      const r1 = (x) => Number(x.toFixed(1));
+      if (item.type === "offer") {
+        if (me.balance < item.hours) { showToast(t().toastInsufficient); return; }
+        me.balance = r1(me.balance - item.hours); me.completed += 1;
+        if (other) { other.balance = r1(other.balance + item.hours); other.completed += 1; }
+        item.status = "busy";
+        saveState(); renderAll(false);
+        showToast(`${t().toastBooked} (−${formatHours(item.hours)})`);
+      } else {
+        me.balance = r1(me.balance + item.hours); me.completed += 1;
+        if (other) { other.balance = r1(other.balance - item.hours); other.completed += 1; }
+        item.status = "busy";
+        saveState(); renderAll(false);
+        showToast(`${t().toastHelped} (+${formatHours(item.hours)})`);
+      }
+    }
+
+    function renderListings() {
+      const tr = t();
+      const grid = $("listingsGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.listings.filter((item) => {
+        const catLabel = getCategoryLabel(item.categoryKey).toLowerCase();
+        return (activeType === "all" || item.type === activeType)
+          && (activeCategoryKey === "all" || item.categoryKey === activeCategoryKey)
+          && (filterMahalla === "all" || item.mahalla === filterMahalla)
+          && (filterYard === "all" || item.yard === filterYard)
+          && (filterApt === "all" || item.apt === filterApt)
+          && (!q || [item.title, item.description, item.mahalla, item.yard, item.apt, catLabel].some((s) => s.toLowerCase().includes(q)));
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) { grid.innerHTML = `<div class="empty-state">${escapeHtml(tr.emptyListings)}</div>`; return; }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        const isOffer = item.type === "offer", isBusy = item.status === "busy";
+        card.className = `card listing ${isOffer ? "offer" : ""}`;
+        const statusBadge = isBusy ? `<span class="badge badge-busy">${escapeHtml(tr.badgeBusy)}</span>`
+          : isOffer ? `<span class="badge badge-offer">${escapeHtml(tr.badgeOffer)}</span>`
+          : `<span class="badge badge-request">${escapeHtml(tr.badgeRequest)}</span>`;
+        const actionText = isBusy ? tr.btnAccepted : isOffer ? `${tr.btnBook} (−${formatHours(item.hours)})` : `${tr.btnHelp} (+${formatHours(item.hours)})`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">${statusBadge}<span class="hours-tag">${formatHours(item.hours)}</span></div>
+            <div class="address-pill">📍 ${escapeHtml(item.mahalla)} · ${escapeHtml(item.yard)} · ${escapeHtml(item.apt)}</div>
+            <h3>${CAT_ICON[item.categoryKey] || ""} ${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+          <div>
+            <div class="meta"><span><strong>${escapeHtml(item.author)}</strong> · ★ ${item.rating}</span><span>${escapeHtml(getCategoryLabel(item.categoryKey))}</span></div>
+            <div class="card-footer">
+              ${isOffer ? "<span></span>" : `<button class="btn btn-ghost btn-sm" data-dispatch-id="${item.id}">🏛 ${escapeHtml(tr.btnSendAuth)}</button>`}
+              <button class="btn ${isBusy ? "btn-ghost" : "btn-primary"} btn-sm" ${isBusy ? "disabled" : ""} data-id="${item.id}">${escapeHtml(actionText)}</button>
+            </div>
+          </div>`;
+
+        card.querySelector(".address-pill").addEventListener("click", () => {
+          focusMap(MAHALLA_COORDS[item.mahalla] || "40.3842, 71.7843", `${item.mahalla} · ${item.yard}`, 16);
+          document.querySelector(".map-hub").scrollIntoView({ behavior: "smooth" });
+        });
+        const actionBtn = card.querySelector("button[data-id]");
+        if (!isBusy) actionBtn.addEventListener("click", () => handleExchange(item.id));
+        const d = card.querySelector("button[data-dispatch-id]");
+        if (d) d.addEventListener("click", () => {
+          if (!requireLogin()) return;
+          if (item.ticketId && state.tickets.some((x) => x.id === item.ticketId)) { showToast(t().toastDup); return; }
+          item.ticketId = createDispatchTicket({
+            mahalla: item.mahalla, yard: item.yard, apt: item.apt, clientPhone: getCurrentUser().phone,
+            categoryKey: item.categoryKey, problem: `${item.title} — ${item.description}`, photoDataUrl: ""
+          });
+          saveState();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderActiveTicket() {
+      const tr = t();
+      const container = $("activeTicketContainer");
+      const listEl = $("recentTicketsList");
+      const mine = myTickets();
+      const ticket = mine.find((x) => x.id === state.activeTicketId) || mine[0];
+      if (!ticket) { container.innerHTML = `<div class="empty-state">${escapeHtml(isLoggedIn() ? tr.cabNoTickets : tr.needLogin)}</div>`; listEl.innerHTML = ""; return; }
+
+      const stage = ticketStage(ticket);
+      const worker = WORKERS_BY_CATEGORY[ticket.categoryKey] || WORKERS_BY_CATEGORY.plumbing;
+      const qrSvg = makeClickQrSvg(`CLICK|${ticket.id}|${worker.phone}|${worker.tariffSum}`);
+      const coords = ticket.coords || MAHALLA_COORDS[ticket.mahalla] || "40.3842, 71.7843";
+      const cleanCoords = String(coords).replace(/\s+/g, "");
+
+      container.innerHTML = `
+        <div class="ticket-card">
+          <div class="ticket-top">
+            <span class="ticket-number">${escapeHtml(tr.orderLabel)} ${escapeHtml(ticket.id)}</span>
+            <span class="status-chip ${stage === 4 ? "ok" : ""}">${escapeHtml(tr.stageStatus[stage])}</span>
+          </div>
+          ${routeBoxHtml(ticket)}
+          ${timelineHtml(ticket)}
+
+          <div class="ticket-field" style="margin-top:14px;">
+            <span>${escapeHtml(tr.addrPhoneLabel)}</span>
+            <strong>${escapeHtml(ticket.mahalla)} · ${escapeHtml(ticket.yard)} · ${escapeHtml(ticket.apt)}</strong>
+            <div style="color: var(--sky); font-size: 0.86rem; margin-top: 2px;">${escapeHtml(tr.contactForLabel)} <strong>${escapeHtml(ticket.clientPhone)}</strong></div>
+          </div>
+
+          <div class="ticket-map-box">
+            <iframe src="https://maps.google.com/maps?q=${encodeURIComponent(cleanCoords)}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ticket Location Map ${escapeHtml(ticket.id)}"></iframe>
+            <div class="ticket-map-caption">
+              <span class="mono">📍 ${escapeHtml(coords)}</span>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cleanCoords)}" target="_blank" rel="noopener">${escapeHtml(tr.routeLink)}</a>
+            </div>
+          </div>
+
+          <div class="ticket-field">
+            <span>${escapeHtml(tr.descLabel)} (${escapeHtml(getCategoryLabel(ticket.categoryKey))})</span>
+            <div>${escapeHtml(ticket.problem)}</div>
+          </div>
+
+          <div class="ticket-problem-photo">
+            <img src="${escapeHtml(ticket.photoDataUrl)}" alt="${escapeHtml(ticket.id)}" />
+            <div class="ticket-problem-caption">${escapeHtml(tr.photoAttached)}</div>
+          </div>
+
+          <div class="worker-qr-grid">
+            <div class="worker-card">
+              <div class="muted" style="text-transform:uppercase; font-size:0.7rem; font-weight:800; color:var(--em);">${escapeHtml(stage >= 3 ? tr.workerAssigned : tr.workerSuggested)}</div>
+              <div class="worker-header-row">
+                <img class="worker-avatar-sm" src="${escapeHtml(worker.avatar)}" alt="${escapeHtml(worker.name)}" />
+                <div>
+                  <div style="font-weight:800;">${escapeHtml(worker.name)}</div>
+                  <div style="font-size:0.8rem; color:var(--sky); font-weight:600;">${escapeHtml(worker.role[state.lang] || worker.role.uz)} · ★ ${worker.rating}</div>
+                  <div class="muted" style="font-size:0.76rem;">${escapeHtml(worker.experience[state.lang] || worker.experience.uz)}</div>
+                </div>
+              </div>
+              <div class="worker-phone">📞 ${escapeHtml(worker.phone)}</div>
+              <div class="worker-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="copyWorkerPhoneBtn">${escapeHtml(tr.copyBtn)}</button>
+                <a class="btn btn-ghost btn-sm" href="tel:${escapeHtml(worker.phone.replace(/\s+/g, ""))}">${escapeHtml(tr.callBtn)}</a>
+              </div>
+            </div>
+            <div class="click-qr-card">
+              <span class="click-badge">${escapeHtml(tr.clickQrBadge)}</span>
+              <div class="qr-box">${qrSvg}</div>
+              <div class="mono" style="font-size:0.84rem; font-weight:700;">${escapeHtml(tr.sumLabel)} ${escapeHtml(worker.tariffSum)}</div>
+              <button type="button" class="btn btn-click btn-sm" id="clickPayBtn" style="width:100%;">${escapeHtml(tr.payClickBtn)}</button>
+            </div>
+          </div>
+        </div>`;
+
+      $("copyWorkerPhoneBtn").addEventListener("click", () => { navigator.clipboard?.writeText(worker.phone); showToast(`${tr.toastCopied} (${worker.phone})`); });
+      $("clickPayBtn").addEventListener("click", () => showToast(`${tr.toastClickReady} (${worker.tariffSum})`));
+
+      listEl.innerHTML = `<div class="muted" style="font-weight:700;">${escapeHtml(tr.recentOrders)}</div>`;
+      mine.slice(0, 5).forEach((tk) => {
+        const row = document.createElement("div");
+        row.className = `mini-ticket ${tk.id === ticket.id ? "selected" : ""}`;
+        const st = ticketStage(tk);
+        row.innerHTML = `<span><strong>${escapeHtml(tk.id)}</strong> · ${escapeHtml(tk.mahalla.split(" · ")[1] || tk.mahalla)} (${escapeHtml(tk.apt)})</span><span class="status-chip ${st === 4 ? "ok" : ""}">${escapeHtml(tr.stageStatus[st])}</span>`;
+        row.addEventListener("click", () => {
+          state.activeTicketId = tk.id; saveState();
+          focusMap(tk.coords || MAHALLA_COORDS[tk.mahalla], tk.mahalla, 16);
+          renderActiveTicket();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    /* ====================== Alohida oynalar: kabinet / portal / hokimiyat ====================== */
+    const VIEW = (location.hash.match(/^#\/(cabinet|portal|hokimiyat|mahalla)/) || [])[1] || "main";
+    let authMode = "login";
+    let staffFilter = "all", staffCity = "all", staffQuery = "";
+
+    function setSess(key, val) { try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch { /* ignore */ } }
+    function normPhone(p) { return String(p || "").replace(/\D/g, "").slice(-9); }
+    function isAuthed(view) {
+      if (view === "cabinet") return isLoggedIn();
+      try { return localStorage.getItem(SESS[view]) === "1"; } catch { return false; }
+    }
+    function logout(view) { setSess(SESS[view], null); $("appRoot").dataset.built = ""; renderApp(); }
+
+    function updateAppHeader() {
+      const tr = t();
+      const label = VIEW === "cabinet" ? tr.roleCitizen : VIEW === "portal" ? tr.rolePortal : VIEW === "mahalla" ? tr.roleMah : tr.roleHok;
+      $("appRoleLabel").textContent = label;
+      document.title = `MahallaPulse · ${label}`;
+      const authed = isAuthed(VIEW);
+      $("logoutBtn").hidden = !authed;
+      const u = $("appUser");
+      u.hidden = !authed;
+      if (authed) u.textContent = VIEW === "cabinet" ? getCurrentUser().name : VIEW === "portal" ? tr.userPortal : VIEW === "mahalla" ? tr.userMah : tr.userHok;
+    }
+
+    function renderApp() {
+      const root = $("appRoot");
+      updateAppHeader();
+      if (!isAuthed(VIEW)) {
+        if (root.querySelector("#authForm") && root.contains(document.activeElement) && root.dataset.lang === state.lang) return;
+        root.dataset.built = "";
+        renderLogin(root);
+        return;
+      }
+      if (VIEW === "cabinet") renderCitizen(root); else renderStaff(root, VIEW);
+    }
+
+    function renderLogin(root) {
+      const tr = t(), v = VIEW;
+      const reg = v === "cabinet" && authMode === "register";
+      const title = v === "cabinet" ? tr.authCitizenTitle : v === "portal" ? tr.authPortalTitle : v === "mahalla" ? tr.authMahTitle : tr.authHokTitle;
+      const demo = v === "cabinet" ? tr.demoCitizen : v === "portal" ? tr.demoPortal : v === "mahalla" ? tr.demoMah : tr.demoHok;
+      const mOpts = MAHALLAS.map((m) => `<option>${escapeHtml(m)}</option>`).join("");
+      const yOpts = YARDS.map((y) => `<option>${escapeHtml(y)}</option>`).join("");
+      root.dataset.lang = state.lang;
+      root.innerHTML = `
+        <div class="auth-wrap"><form class="card auth-card" id="authForm">
+          <div class="auth-ico">${v === "cabinet" ? "👤" : v === "portal" ? "🌐" : v === "mahalla" ? "🏘" : "🏛"}</div>
+          <h2>${escapeHtml(title)}</h2>
+          ${reg ? `<div class="form-group"><label>${escapeHtml(tr.lblFullName)}</label><input id="auName" required /></div>` : ""}
+          <div class="form-group"><label>${escapeHtml(v === "cabinet" ? tr.loginPhoneLabel : tr.lblLogin)}</label><input id="auUser" required ${v === "cabinet" ? 'type="tel" placeholder="+998 90 123-45-67"' : ""} autocomplete="username" /></div>
+          <div class="form-group"><label>${escapeHtml(tr.lblPassword)}</label><input id="auPass" type="password" required autocomplete="current-password" /></div>
+          ${reg ? `<div class="form-row"><div class="form-group"><label>${escapeHtml(tr.lblMahalla)}</label><select id="auMahalla">${mOpts}</select></div><div class="form-group"><label>${escapeHtml(tr.lblYard)}</label><select id="auYard">${yOpts}</select></div></div>
+                   <div class="form-group"><label>${escapeHtml(tr.lblApt)}</label><input id="auApt" value="1-xonadon" required /></div>` : ""}
+          <div class="auth-err" id="authErr" hidden></div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">${escapeHtml(reg ? tr.registerBtn : tr.loginBtn)}</button>
+          <div class="auth-demo"><span>${escapeHtml(demo)}</span><button type="button" class="btn btn-ghost btn-sm" id="demoFill">${escapeHtml(tr.demoFill)}</button></div>
+          ${v === "cabinet" ? `<button type="button" class="link-btn" id="authToggle">${escapeHtml(reg ? tr.toLogin : tr.toRegister)}</button>` : ""}
+        </form></div>`;
+
+      $("demoFill").addEventListener("click", () => {
+        if (v === "cabinet") { $("auUser").value = "+998 90 123-45-67"; $("auPass").value = "1234"; }
+        else { $("auUser").value = STAFF[v].login; $("auPass").value = STAFF[v].pass; }
+      });
+      const tg = $("authToggle");
+      if (tg) tg.addEventListener("click", () => { authMode = reg ? "login" : "register"; root.dataset.lang = ""; renderLogin(root); });
+
+      $("authForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const err = $("authErr"); err.hidden = true;
+        const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+        const user = $("auUser").value.trim(), pass = $("auPass").value;
+        if (v === "cabinet") { if (!validPhone(user)) return fail(tr.badPhone); if (reg && pass.length < 4) return fail(tr.badPass); }
+        if (v === "cabinet") {
+          if (reg) {
+            if (state.members.some((m) => m.phone && normPhone(m.phone) === normPhone(user))) return fail(tr.phoneExists);
+            const m = { id: "u" + Date.now(), name: $("auName").value.trim(), phone: user, password: pass, mahalla: $("auMahalla").value, yard: $("auYard").value, apt: $("auApt").value.trim() || "1-xonadon", balance: 2, completed: 0, rating: 5.0, role: "Resident" };
+            state.members.push(m); saveState(); setSess(SESS.citizen, m.id);
+          } else {
+            const m = state.members.find((x) => x.phone && normPhone(x.phone) === normPhone(user) && x.password === pass);
+            if (!m) return fail(tr.authError);
+            setSess(SESS.citizen, m.id);
+          }
+        } else {
+          if (user !== STAFF[v].login || pass !== STAFF[v].pass) return fail(tr.authError);
+          setSess(SESS[v], "1");
+        }
+        showToast(tr.toastWelcome);
+        root.dataset.built = "";
+        renderApp();
+      });
+    }
+
+    /* ----- Fuqaro kabineti ----- */
+    function workerBlockHtml(tk) {
+      const tr = t();
+      const w = WORKERS_BY_CATEGORY[tk.categoryKey] || WORKERS_BY_CATEGORY.plumbing;
+      return `<div class="worker-card" style="margin-top:12px;">
+        <div class="muted" style="text-transform:uppercase; font-size:0.7rem; font-weight:800; color:var(--em);">${escapeHtml(ticketStage(tk) >= 3 ? tr.workerAssigned : tr.workerSuggested)}</div>
+        <div class="worker-header-row">
+          <img class="worker-avatar-sm" src="${escapeHtml(w.avatar)}" alt="${escapeHtml(w.name)}" />
+          <div><div style="font-weight:800;">${escapeHtml(w.name)}</div><div class="muted" style="font-size:0.78rem;">${escapeHtml(w.role[state.lang] || w.role.uz)} · ★ ${w.rating}</div></div>
+        </div>
+        <div class="worker-phone">📞 ${escapeHtml(w.phone)}</div>
+      </div>`;
+    }
+
+    function renderCitizen(root) {
+      const tr = t();
+      if (root.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      const me = getCurrentUser();
+      const tickets = myTickets();
+      const notifs = myNotifs().slice(0, 8);
+      let dirty = false;
+      state.notifications.forEach((n) => { if (n.userId === me.id && !n.read) { n.read = true; dirty = true; } });
+      if (dirty) saveState();
+      const myListings = state.listings.filter((l) => l.author === me.name);
+      const tiles = [formatHours(me.balance), me.completed, "★ " + me.rating, tickets.length];
+      root.dataset.lang = state.lang;
+      root.innerHTML = `
+        <div class="panel-header"><h2>${escapeHtml(tr.cabTitle)}</h2><p>${escapeHtml(tr.cabSub)}</p></div>
+        <div class="cab-grid">
+          <aside class="card profile">
+            <div class="profile-head">
+              <div class="profile-avatar">${escapeHtml(initials(me.name))}</div>
+              <div><h3>${escapeHtml(me.name)}</h3><div class="addr">📍 ${escapeHtml(me.mahalla)}<br>${escapeHtml(me.yard)} · ${escapeHtml(me.apt)}</div></div>
+            </div>
+            <form id="profileForm">
+              <div class="form-group"><label for="pfName">${escapeHtml(tr.cabName)}</label><input id="pfName" value="${escapeHtml(me.name)}" required /></div>
+              <div class="form-group"><label for="pfPhone">${escapeHtml(tr.cabPhone)}</label><input id="pfPhone" type="tel" value="${escapeHtml(me.phone || "")}" required /></div>
+              <button class="btn btn-primary" style="width:100%;" type="submit">${escapeHtml(tr.cabSave)}</button>
+            </form>
+            <button class="btn btn-ghost" type="button" id="cabNewReq">＋ ${escapeHtml(tr.cabNewRequest)}</button>
+          </aside>
+          <div>
+            <div class="tiles">${tr.cabTiles.map((label, i) => `<div class="tile"><span>${escapeHtml(label)}</span><b>${escapeHtml(tiles[i])}</b></div>`).join("")}</div>
+            <section class="card cab-section">
+              <h3>📨 ${escapeHtml(tr.cabMyTickets)}</h3>
+              ${tickets.length ? tickets.map((tk) => {
+                const st = ticketStage(tk);
+                const cc = String(tk.coords).replace(/\s+/g, "");
+                return `<div class="cab-ticket">
+                  <div class="cab-ticket-head"><strong>${escapeHtml(tk.id)}</strong><span class="status-chip ${st === 4 ? "ok" : ""}">${escapeHtml(tr.stageStatus[st])}</span></div>
+                  <p>${CAT_ICON[tk.categoryKey]} ${escapeHtml(getCategoryLabel(tk.categoryKey))} · ${escapeHtml(tk.mahalla)} · ${escapeHtml(tk.apt)} · <span class="mono">${escapeHtml(fmtTs(tk.createdTs))}</span></p>
+                  <p>${escapeHtml(tk.problem)}</p>
+                  ${routeBoxHtml(tk)}
+                  ${timelineHtml(tk)}
+                  <details class="tk-details"><summary>${escapeHtml(tr.cabOpen)}</summary>
+                    <div class="ticket-field" style="margin-top:10px;"><span>${escapeHtml(tr.addrPhoneLabel)}</span><strong>${escapeHtml(tk.mahalla)} · ${escapeHtml(tk.yard)} · ${escapeHtml(tk.apt)}</strong>
+                      <div><a class="link-a" href="https://www.google.com/maps?q=${encodeURIComponent(cc)}" target="_blank" rel="noopener">📍 ${escapeHtml(tk.coords)} ↗</a></div></div>
+                    <img class="st-photo" src="${escapeHtml(tk.photoDataUrl)}" alt="${escapeHtml(tk.id)}" />
+                    ${workerBlockHtml(tk)}
+                  </details>
+                  ${st === 3 ? `<div class="cab-actions"><button class="btn btn-primary btn-sm" data-done="${escapeHtml(tk.id)}">✓ ${escapeHtml(tr.cabMarkDone)}</button></div>` : ""}
+                </div>`;
+              }).join("") : `<div class="muted">${escapeHtml(tr.cabNoTickets)}</div>`}
+            </section>
+            <section class="card cab-section">
+              <h3>🔔 ${escapeHtml(tr.cabNotifs)}</h3>
+              ${notifs.length ? notifs.map((n) => `<div class="notif"><i>${STEP_ICONS[n.stage] || "🔔"}</i><div><b>${escapeHtml(tr.notifStages[n.stage])}</b><div class="muted">${escapeHtml(n.ticketId)}</div></div><time>${escapeHtml(fmtTs(n.ts))}</time></div>`).join("") : `<div class="muted">${escapeHtml(tr.cabNoNotifs)}</div>`}
+            </section>
+            <section class="card cab-section">
+              <h3>📌 ${escapeHtml(tr.cabMyListings)}</h3>
+              ${myListings.length ? myListings.map((l) => `<div class="notif"><i>${CAT_ICON[l.categoryKey] || "•"}</i><div><b>${escapeHtml(l.title)}</b><div class="muted">${escapeHtml(l.mahalla)} · ${escapeHtml(l.apt)}</div></div><time>${formatHours(l.hours)}</time></div>`).join("") : `<div class="muted">${escapeHtml(tr.cabNoListings)}</div>`}
+            </section>
+          </div>
+        </div>`;
+
+      $("profileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newName = $("pfName").value.trim(), newPhone = $("pfPhone").value.trim();
+        if (!validPhone(newPhone)) return showToast(tr.badPhone);
+        if (state.members.some((m) => m.id !== me.id && m.phone && normPhone(m.phone) === normPhone(newPhone))) return showToast(tr.phoneExists);
+        if (newName !== me.name) state.listings.forEach((l) => { if (l.author === me.name) l.author = newName; });
+        me.name = newName; me.phone = newPhone;
+        saveState(); renderApp(); showToast(tr.toastSaved);
+      });
+      $("cabNewReq").addEventListener("click", () => openView(""));
+      root.querySelectorAll("[data-done]").forEach((b) => b.addEventListener("click", () => setStage(b.dataset.done, 4)));
+    }
+
+    /* ----- Portal va Hokimiyat (xodimlar oynasi) ----- */
+    function staffShell(view) {
+      const tr = t(), isP = view === "portal";
+      const tabs = [["all", tr.fAll], ["new", tr.fNew], ["work", tr.fWork], ["done", tr.fDone]];
+      return `
+        <div class="panel-header"><h2>${escapeHtml(isP ? tr.portalTitle : view === "mahalla" ? tr.mahTitle : tr.hokTitle)}</h2><p>${escapeHtml(isP ? tr.portalSub : view === "mahalla" ? tr.mahSub : tr.hokSub)}</p></div>
+        <div class="tiles" id="staffTiles"></div>
+        <div class="staff-bar">
+          <div class="tabs" id="staffTabs">${tabs.map(([k, l]) => `<button class="tab-btn ${staffFilter === k ? "active" : ""}" data-f="${k}">${escapeHtml(l)}</button>`).join("")}</div>
+          <select id="staffCity"><option value="all">${escapeHtml(view === "mahalla" ? tr.allMahallas : tr.allRegions)}</option>${(view === "mahalla" ? MAHALLAS : ["fergana", "kirguli", "margilan"]).map((c) => `<option value="${escapeHtml(c)}" ${staffCity === c ? "selected" : ""}>${escapeHtml(view === "mahalla" ? c : hokName(c))}</option>`).join("")}</select>
+          <input id="staffSearch" class="search-input" placeholder="${escapeHtml(tr.staffSearch)}" value="${escapeHtml(staffQuery)}" />
+        </div>
+        <div class="staff-list" id="staffList"></div>`;
+    }
+
+    function renderStaff(root, view) {
+      const key = view + state.lang;
+      if (root.dataset.built !== key) {
+        root.innerHTML = staffShell(view);
+        root.dataset.built = key;
+        root.querySelectorAll("#staffTabs .tab-btn").forEach((b) => b.addEventListener("click", () => {
+          staffFilter = b.dataset.f;
+          root.querySelectorAll("#staffTabs .tab-btn").forEach((x) => x.classList.toggle("active", x === b));
+          updateStaff(view);
+        }));
+        $("staffCity").addEventListener("change", (e) => { staffCity = e.target.value; updateStaff(view); });
+        $("staffSearch").addEventListener("input", (e) => { staffQuery = e.target.value; updateStaff(view); });
+        $("staffList").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-act]");
+          if (!b) return;
+          setStage(b.dataset.id, { forward: 1, review: 2, assign: 3, complete: 4 }[b.dataset.act]);
+        });
+      }
+      updateStaff(view);
+    }
+
+    function updateStaff(view) {
+      const tr = t(), isP = view === "portal";
+      const isM = view === "mahalla";
+      const newStage = isP ? 0 : isM ? 2 : 1;
+      const base = state.tickets.filter((tk) => ticketStage(tk) >= newStage);
+      const region = staffCity === "all" ? base : base.filter((tk) => (isM ? tk.mahalla : tk.city) === staffCity);
+      const isNew = (tk) => ticketStage(tk) === newStage;
+      const isWork = (tk) => { const s = ticketStage(tk); return s > newStage && s < 4; };
+      const isDone = (tk) => ticketStage(tk) === 4;
+      const counts = [region.length, region.filter(isNew).length, region.filter(isWork).length, region.filter(isDone).length];
+      $("staffTiles").innerHTML = tr.staffTiles.map((label, i) => `<div class="tile"><span>${escapeHtml(label)}</span><b>${counts[i]}</b></div>`).join("");
+
+      const q = staffQuery.trim().toLowerCase();
+      const list = region.filter((tk) => {
+        const f = staffFilter === "all" || (staffFilter === "new" && isNew(tk)) || (staffFilter === "work" && isWork(tk)) || (staffFilter === "done" && isDone(tk));
+        if (!f) return false;
+        if (!q) return true;
+        const who = state.members.find((m) => m.id === tk.userId);
+        return [tk.id, tk.portalId, tk.hokId, who?.name, tk.clientPhone, tk.mahalla, tk.problem].some((x) => String(x || "").toLowerCase().includes(q));
+      });
+
+      const el = $("staffList");
+      if (!list.length) { el.innerHTML = `<div class="empty-state">${escapeHtml(tr.cabNoTickets)}</div>`; return; }
+      el.innerHTML = list.map((tk) => {
+        const st = ticketStage(tk);
+        const who = state.members.find((m) => m.id === tk.userId);
+        const w = WORKERS_BY_CATEGORY[tk.categoryKey] || WORKERS_BY_CATEGORY.plumbing;
+        const cc = String(tk.coords).replace(/\s+/g, "");
+        let action = "";
+        if (isP) action = st === 0 ? `<button class="btn btn-primary btn-sm" data-act="forward" data-id="${escapeHtml(tk.id)}">🏛 ${escapeHtml(tr.actForward)}</button>` : `<span class="status-chip ok">✓ ${escapeHtml(tr.stepLabels[1])}</span>`;
+        else if (!isM && st >= 2 && st < 4) action = `<span class="status-chip ok">✓ ${escapeHtml(tr.stepLabels[2])}</span>`;
+        else if (!isM && st === 1) action = `<button class="btn btn-primary btn-sm" data-act="review" data-id="${escapeHtml(tk.id)}">🔎 ${escapeHtml(tr.actReview)}</button>`;
+        else if (isM && st === 2) action = `<button class="btn btn-primary btn-sm" data-act="assign" data-id="${escapeHtml(tk.id)}">🛠 ${escapeHtml(tr.actAssign)}</button>`;
+        else if (isM && st === 3) action = `<button class="btn btn-primary btn-sm" data-act="complete" data-id="${escapeHtml(tk.id)}">✓ ${escapeHtml(tr.actComplete)}</button>`;
+        else action = `<span class="status-chip ok">✓ ${escapeHtml(tr.doneNote)}</span>`;
+        return `<article class="card staff-ticket">
+          <div class="cab-ticket-head"><strong class="mono" style="color:var(--em);">${escapeHtml(tk.id)}</strong><span class="status-chip ${st === 4 ? "ok" : ""}">${escapeHtml(tr.stageStatus[st])}</span></div>
+          <div class="who"><div class="profile-avatar">${escapeHtml(initials(who ? who.name : "?"))}</div>
+            <div><b>${escapeHtml(who ? who.name : "—")}</b><div class="muted">${escapeHtml(tr.citizenLabel)} · ${escapeHtml(tk.clientPhone)} · <span class="mono">${escapeHtml(fmtTs(tk.createdTs))}</span></div></div></div>
+          <p class="muted">${CAT_ICON[tk.categoryKey]} ${escapeHtml(getCategoryLabel(tk.categoryKey))} · ${escapeHtml(tk.mahalla)} · ${escapeHtml(tk.yard)} · ${escapeHtml(tk.apt)}</p>
+          <p style="margin-top:6px;">${escapeHtml(tk.problem)}</p>
+          <a class="link-a" href="https://www.google.com/maps?q=${encodeURIComponent(cc)}" target="_blank" rel="noopener">📍 ${escapeHtml(tk.coords)} ↗</a>
+          <img class="st-photo" src="${escapeHtml(tk.photoDataUrl)}" alt="${escapeHtml(tk.id)}" />
+          ${routeBoxHtml(tk)}
+          ${timelineHtml(tk)}
+          ${!isP && st >= 2 ? `<p class="muted" style="margin-top:6px;">${escapeHtml(tr.assignedWorker)} <b>${escapeHtml(w.name)}</b> · ${escapeHtml(w.phone)}</p>` : ""}
+          ${st < 4 ? waitHtml(tk) : ""}
+          <div class="cab-actions">${action}</div>
+        </article>`;
+      }).join("");
+    }
+
+    function renderAccountsTable() {
+      const tr = t();
+      const tbody = $("accountsTableBody");
+      const members = state.members.filter((m) =>
+        (filterMahalla === "all" || m.mahalla === filterMahalla) && (filterYard === "all" || m.yard === filterYard) && (filterApt === "all" || m.apt === filterApt));
+      tbody.innerHTML = "";
+      if (!members.length) { tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;">${escapeHtml(tr.emptyAccounts)}</td></tr>`; return; }
+      members.forEach((m) => {
+        const row = document.createElement("tr");
+        if (isLoggedIn() && m.id === getCurrentUser().id) row.className = "me-row";
+        row.innerHTML = `
+          <td>${escapeHtml(m.name)} <span class="pill">${escapeHtml(m.role)}</span></td>
+          <td>${escapeHtml(m.mahalla)} · ${escapeHtml(m.yard)} · ${escapeHtml(m.apt)}</td>
+          <td class="mono"><strong>${formatHours(m.balance)}</strong></td>
+          <td class="mono">${m.completed}</td>
+          <td class="mono">★ ${m.rating}</td>
+          <td><span class="pill">${escapeHtml(m.balance >= 4 ? tr.statusDonor : tr.statusActive)}</span></td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    function renderInfoCards() {
+      const tr = t();
+      $("moneyGrid").innerHTML = tr.moneyCards.map((c) => `<article class="card info-card"><span class="tag">${escapeHtml(c.tag)}</span><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.desc)}</p></article>`).join("");
+      $("consGrid").innerHTML = tr.consCards.map((c) => `<article class="card info-card"><span class="tag">${escapeHtml(c.tag)}</span><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.desc)}</p><div class="fix-box">${escapeHtml(c.fix)}</div></article>`).join("");
+    }
+
+    function renderAll(withSelects = true) {
+      if (VIEW !== "main") { renderApp(); return; }
+      if (withSelects) populateSelects();
+      renderHeaderAndStats(); renderCategories(); renderWorkersCatalog(); renderListings();
+      renderAccountsTable(); renderInfoCards(); renderActiveTicket();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = I18N[lang] ? lang : "uz";
+      const tr = t();
+      document.documentElement.lang = tr.htmlLang;
+      document.querySelectorAll(".lang-seg button").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+      document.querySelectorAll("[data-i18n]").forEach((el) => { const v = tr[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => { const v = tr[el.dataset.i18nHtml]; if (typeof v === "string") el.innerHTML = v; });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const v = tr[el.dataset.i18nPh]; if (typeof v === "string") el.placeholder = v; });
+      renderAll(true);
+      saveState();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = state.theme;
+      document.querySelectorAll(".theme-btn").forEach((b) => { b.textContent = state.theme === "light" ? "☾" : "☀"; });
+      saveState();
+    }
+
+    function showSection(name) {
+      document.querySelectorAll(".section-tab").forEach((b) => b.classList.toggle("active", b.dataset.section === name));
+      document.querySelectorAll(".section-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+    }
+
+    /* ---------------- Events ---------------- */
+    document.querySelectorAll(".lang-seg button").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+    document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light")));
+    $("openPortalBtn").addEventListener("click", () => openView("portal"));
+    $("openHokBtn").addEventListener("click", () => openView("hokimiyat"));
+    $("openMahBtn").addEventListener("click", () => openView("mahalla"));
+
+    document.querySelectorAll(".city-pill").forEach((pill) => pill.addEventListener("click", () => {
+      const k = pill.dataset.city, c = CITY_COORDS[k];
+      if (c) focusMap(`${c.lat}, ${c.lng}`, getCityLabel(k), c.zoom, k);
+    }));
+
+    $("qPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      const wrap = $("qPhotoPreviewWrap");
+      if (!file) { pendingProblemPhotoDataUrl = ""; wrap.classList.remove("visible"); return; }
+      try {
+        pendingProblemPhotoDataUrl = await fileToDataUrl(file);
+        $("qPhotoPreviewImg").src = pendingProblemPhotoDataUrl;
+        wrap.classList.add("visible");
+      } catch { pendingProblemPhotoDataUrl = ""; wrap.classList.remove("visible"); }
+    });
+
+    document.querySelectorAll(".section-tab").forEach((b) => b.addEventListener("click", () => showSection(b.dataset.section)));
+    $("cabinetBtn").addEventListener("click", () => openView("cabinet"));
+    $("ctaCabinet").addEventListener("click", () => openView("cabinet"));
+    $("ctaHelp").addEventListener("click", () => $("bottomDispatch").scrollIntoView({ behavior: "smooth" }));
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); activeType = b.dataset.type; renderListings();
+    }));
+    $("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderListings(); });
+
+    $("mahallaFilter").addEventListener("change", (e) => {
+      filterMahalla = e.target.value;
+      if (filterMahalla !== "all" && MAHALLA_COORDS[filterMahalla]) focusMap(MAHALLA_COORDS[filterMahalla], filterMahalla, 15);
+      renderListings(); renderAccountsTable();
+    });
+    $("yardFilter").addEventListener("change", (e) => { filterYard = e.target.value; renderListings(); renderAccountsTable(); });
+    $("aptFilter").addEventListener("change", (e) => { filterApt = e.target.value; renderListings(); renderAccountsTable(); });
+    $("qMahalla").addEventListener("change", (e) => { const m = e.target.value; if (MAHALLA_COORDS[m]) focusMap(MAHALLA_COORDS[m], m, 15); });
+
+    $("quickHelpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireLogin()) return;
+      const me = getCurrentUser();
+      const mahalla = $("qMahalla").value, yard = $("qYard").value;
+      const apt = $("qApt").value.trim() || "1-xonadon";
+      const clientPhone = $("qClientPhone").value.trim() || me.phone;
+      if (!validPhone(clientPhone)) { showToast(t().badPhone); return; }
+      const categoryKey = $("qCategory").value;
+      const problem = $("qProblem").value.trim();
+
+      state.listings.unshift({
+        id: Date.now(), type: "request", title: `${getCategoryLabel(categoryKey)} (${apt})`, categoryKey, hours: 1.0,
+        author: me.name, rating: me.rating, mahalla, yard, apt, description: problem, status: "open"
+      });
+      createDispatchTicket({ mahalla, yard, apt, clientPhone, categoryKey, problem, photoDataUrl: pendingProblemPhotoDataUrl });
+      state.listings[0].ticketId = state.activeTicketId; saveState();
+
+      $("qProblem").value = ""; $("qPhotoInput").value = "";
+      pendingProblemPhotoDataUrl = ""; $("qPhotoPreviewWrap").classList.remove("visible");
+    });
+
+    const modalBackdrop = $("modalBackdrop");
+    $("openModalBtn").addEventListener("click", () => modalBackdrop.classList.add("open"));
+    $("closeModalBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+
+    $("listingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireLogin()) return;
+      const me = getCurrentUser();
+      const type = $("typeSelect").value, title = $("titleInput").value.trim();
+      const categoryKey = $("categorySelect").value;
+      const hours = parseFloat($("hoursInput").value) || 1.0;
+      const mahalla = $("mahallaSelect").value, yard = $("yardSelect").value;
+      const apt = $("aptInput").value.trim() || "1-xonadon";
+      const description = $("descInput").value.trim();
+
+      state.listings.unshift({ id: Date.now(), type, title, categoryKey, hours, author: me.name, rating: me.rating, mahalla, yard, apt, description, status: "open" });
+      saveState();
+      e.target.reset();
+      $("aptInput").value = me.apt; $("hoursInput").value = "1.0";
+      modalBackdrop.classList.remove("open");
+
+      if (type === "request") {
+        renderListings();
+        createDispatchTicket({ mahalla, yard, apt, clientPhone: me.phone, categoryKey, problem: `${title} — ${description}`, photoDataUrl: "" });
+        state.listings[0].ticketId = state.activeTicketId; saveState();
+      } else {
+        renderAll(false);
+        showToast(t().toastOfferPublished);
+      }
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      if (!confirm(t().confirmReset)) return;
+      const keepLang = state.lang, keepTheme = state.theme;
+      state = structuredClone(DEFAULT_STATE);
+      state.lang = keepLang; state.theme = keepTheme;
+      saveState();
+      $("qMahalla").dataset.init = "";
+      applyLanguage(keepLang);
+      focusMap("40.3842, 71.7843", getCityLabel("fergana"), 13, "fergana");
+      showToast(t().toastReset);
+    });
+
+    /* ---------------- Init ---------------- */
+    $("view-main").hidden = VIEW !== "main";
+    $("view-app").hidden = VIEW === "main";
+    $("appHomeLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (location.hash && location.hash !== "#/") { location.hash = "#/"; setTimeout(() => location.reload(), 60); }
+      else location.reload();
+    });
+    $("logoutBtn").addEventListener("click", () => logout(VIEW));
+    window.addEventListener("hashchange", () => location.reload());
+
+    applyTheme(state.theme);
+    applyLanguage(state.lang || "uz");
+    if (VIEW === "main") focusMap(currentMapState.coords, getCityLabel(currentMapState.cityKey), currentMapState.zoom, currentMapState.cityKey);
+
+    // Boshqa oynada o‘zgarish bo‘lsa (ariza, holat, kirish) — shu oyna ham yangilanadi
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        const l = state.lang, th = state.theme;
+        const before = myNotifs().filter((n) => !n.read).length;
+        state = loadState(); state.lang = l; state.theme = th;
+        if (myNotifs().filter((n) => !n.read).length > before) showToast(t().toastNewNotif);
+        renderAll(false);
+      } else if (e.key && e.key.startsWith("mp_sess_")) {
+        if (VIEW === "main") { $("qMahalla").dataset.init = ""; renderAll(true); } else renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
